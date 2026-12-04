@@ -9,6 +9,9 @@ Weitere Nutzeränderungen in ihrem jeweiligen PR ergänzen.
 Für lokale Entwicklungstests zeigt CamDummy die aktuelle Blickrichtung und den
 Zoom in einem mitgelieferten 360°-Innenraumpanorama. Die Steuerung läuft über
 den vorhandenen Debug-Start von CamControl.
+Die Presets 1–6 und 9 sind in CamDummy vorbelegt. In CamControl gespeicherte
+Blickrichtungen und Zoomstufen bleiben in CamDummy über Neustarts hinweg
+abrufbar.
 
 ## Text für „Neu in dieser Version“
 

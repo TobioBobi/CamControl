@@ -6,6 +6,8 @@
   Request ergänzt.
 - CamDummy zeigt für lokale PTZ-Tests mit dem Debug-Build ein steuerbares
   360°-Innenraumpanorama.
+- CamDummy bietet Standardpresets und speichert eigene Blickrichtungen samt
+  Zoom über einen Neustart hinweg.
 
 Hinweise zur Vorbereitung: [Release 1.5.1](docs/release-1.5.1.md).
 
