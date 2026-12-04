@@ -63,9 +63,14 @@ Windows-Build, die Tests und das MSIX-Paket anhand dieses Laufs.
 
 ## Review und Abschluss
 
-1. Nach den vorgesehenen Prüfungen und dem lokalen Code-Review den Branch
-   fertig vorbereiten. Nach ausdrücklicher Freigabe den PR nach `develop`
-   erstellen. Falls verfügbar, für die Beschreibung den PR-Skill verwenden.
+1. Vor der PR-Freigabe die vorgesehenen Prüfungen abschließen und den finalen
+   Diff unabhängig gegen die Projektregeln und die vereinbarten Anforderungen
+   prüfen lassen. Bei Dokumentationsänderungen Aussagen über Voraussetzungen
+   und Abläufe mit den einschlägigen Anleitungen, Skripten oder der CI-Definition
+   abgleichen. Berechtigte Befunde beheben und die Korrekturen prüfen lassen.
+   In der Bitte um Freigabe den geprüften Commit und das Ergebnis nennen.
+   Nach ausdrücklicher Freigabe den PR nach `develop` für diesen Stand erstellen.
+   Falls verfügbar, für die Beschreibung den PR-Skill verwenden.
 2. In der **Codex Review Summary** von `chatgpt-codex-connector` den Status,
    den geprüften Commit und den Review-Auslöser prüfen. Ein GitHub-Review des
    Bots mit Commit-Angabe kann dieselbe Zuordnung belegen. Der geprüfte Commit
