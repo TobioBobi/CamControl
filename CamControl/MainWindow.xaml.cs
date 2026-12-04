@@ -33,7 +33,7 @@ public partial class MainWindow : AppWindow
             buttons[number] = button; Presets.Children.Add(button);
         }
         InitializeResponsiveLayout();
-        InitializeWindowPlacement(windowPlacementPath);
+        InitializeWindowPlacement(windowPlacementPath ?? Session.ProfilePath(WindowPlacement.FilePath));
         AttachController(); Refresh();
         Loaded += async (_, _) =>
         {
@@ -77,8 +77,9 @@ public partial class MainWindow : AppWindow
         }
         ManualControls.IsEnabled = Session.Controller.ControlsEnabled && !settingsOpen;
         SettingsButton.IsEnabled = !closing && !settingsOpen;
-        ModeLabel.Text = Session.IsDemo ? "CamControl · Demo" : "CamControl";
-        Title = Session.IsDemo ? "CamControl – Demo" : "CamControl";
+        string? mode = Session.IsCamDummy ? "CamDummy" : Session.IsDemo ? "Demo" : null;
+        ModeLabel.Text = mode == null ? "CamControl" : $"CamControl · {mode}";
+        Title = mode == null ? "CamControl" : $"CamControl – {mode}";
         string requested = lastRequested is { } n ? Texts.Format(Texts.Main_Requested, Session.Names[n]) : "";
         string error = Session.Controller.Error;
         Status.Text = error.Length > 0 ? error
@@ -97,8 +98,10 @@ public partial class MainWindow : AppWindow
             await previous.SuspendAsync();
             if (closing) return;
             DemoPreview.Visibility = Visibility.Collapsed;
-            var target = CameraSettings.TryLoadTarget(null, out var saved) ? saved : new CameraTarget("");
-            var dialog = new CameraSettingsDialog(target, Session) { Owner = this };
+            var target = !Session.IsCamDummy && CameraSettings.TryLoadTarget(null, out var saved) ? saved : new CameraTarget("");
+            var dialog = new CameraSettingsDialog(target, Session,
+                appearancePath: Session.ProfilePath(AppearanceSettings.FilePath),
+                languagePath: Session.ProfilePath(LanguageSettings.FilePath)) { Owner = this };
             dialog.PresetStopFailed += Session.Controller.ReportStopFailure;
             if (dialog.ShowDialog() == true)
             {
