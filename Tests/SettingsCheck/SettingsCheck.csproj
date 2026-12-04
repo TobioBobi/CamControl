@@ -7,6 +7,7 @@
     <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../CamDummy/VirtualCamera.cs" Link="VirtualCamera.cs" />
     <Compile Include="../../CamControl/AppInformation.cs" Link="AppInformation.cs" />
     <EmbeddedResource Include="../../docs/privacy.md" LogicalName="CamControl.PrivacyPolicy" />
     <EmbeddedResource Include="../../docs/privacy.en.md" LogicalName="CamControl.PrivacyPolicy.en" WithCulture="false" />

@@ -1,3 +1,4 @@
+using System.IO;
 using System.Net;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,7 +13,6 @@ internal static class Program
     private static void Main()
     {
         var application = new Application();
-        var camera = new VirtualCamera();
         var view = new PanoramaView();
         var window = new Window
         {
@@ -35,6 +35,8 @@ internal static class Program
             return;
         }
 
+        var camera = new VirtualCamera(Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CamDummy", "presets.json"));
         var lastView = camera.GetView();
         view.Render(lastView);
         var timer = new DispatcherTimer(DispatcherPriority.Background)

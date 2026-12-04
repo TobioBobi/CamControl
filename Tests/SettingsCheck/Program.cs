@@ -515,7 +515,42 @@ using (var cancellation = new CancellationTokenSource())
 pendingZoom.SetResult(new HttpResponseMessage(HttpStatusCode.OK));
 await zoomIn;
 
-Console.WriteLine($"Passed {checks} checks: settings, camera commands, HTTP errors, timeouts, response disposal and recovery.");
+var camDummyTestFolder = Directory.CreateTempSubdirectory("CamDummyPresets-");
+try
+{
+    string presetsPath = Path.Combine(camDummyTestFolder.FullName, "presets.json");
+    var virtualCamera = new CamDummy.VirtualCamera(presetsPath);
+    var initialView = virtualCamera.GetView();
+    HashSet<CamDummy.CameraView> defaultViews = [];
+    foreach (int number in PresetSettings.DefaultNumbers().Values)
+    {
+        Check(virtualCamera.Apply($"?ptzcmd&poscall&{number}"), $"CamDummy could not recall default preset {number}");
+        Check(defaultViews.Add(virtualCamera.GetView()), $"CamDummy default preset {number} should have a distinct view");
+    }
+
+    Check(virtualCamera.Apply("?ptzcmd&poscall&6"), "CamDummy could not set a starting view for saving");
+    var savedView = virtualCamera.GetView();
+    Check(virtualCamera.Apply("?ptzcmd&posset&1"), "CamDummy could not overwrite a default preset");
+    Check(virtualCamera.Apply("?ptzcmd&posset&254"), "CamDummy could not save an additional preset");
+    Check(virtualCamera.Apply("?ptzcmd&poscall&4") && virtualCamera.GetView() != savedView,
+        "CamDummy did not move away from the saved view");
+    Check(!virtualCamera.Apply("?ptzcmd&poscall&7") && virtualCamera.GetView() == initialView,
+        "Calling an unassigned CamDummy preset should fail without changing the view");
+    Check(!virtualCamera.Apply("?ptzcmd&posset&90"), "CamDummy accepted a reserved preset number");
+    Check(virtualCamera.Apply("?ptzcmd&poscall&1") && virtualCamera.GetView() == savedView,
+        "CamDummy did not restore the overwritten preset's pan, tilt and zoom");
+
+    var restartedCamera = new CamDummy.VirtualCamera(presetsPath);
+    Check(restartedCamera.GetView() == initialView, "CamDummy should start from a fixed view");
+    foreach (int number in new[] { 1, 254 })
+    {
+        Check(restartedCamera.Apply($"?ptzcmd&poscall&{number}") && restartedCamera.GetView() == savedView,
+            $"CamDummy did not restore saved preset {number} after restart");
+    }
+}
+finally { camDummyTestFolder.Delete(recursive: true); }
+
+Console.WriteLine($"Passed {checks} checks: settings, camera commands, CamDummy presets, HTTP errors, timeouts, response disposal and recovery.");
 
 sealed class RecordingHandler : HttpMessageHandler
 {
