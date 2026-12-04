@@ -3,7 +3,9 @@
 Issues und Spezifikationen liegen in GitHub Issues:
 https://github.com/TobioBobi/CamControl
 
-Verwende die GitHub CLI (`gh`) aus diesem Repository.
+Verwende die GitHub CLI (`gh`) aus diesem Repository oder den GitHub-Connector
+mit dem expliziten Ziel `TobioBobi/CamControl`. Die folgenden CLI-Beispiele
+beschreiben dieselben Aktionen.
 
 ## Konventionen
 

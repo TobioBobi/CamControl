@@ -91,8 +91,8 @@ with `Strings.de.resx` and `Strings.es.resx`. Both C# and XAML use the shared `T
 
 ## Development
 
-Requires Windows and the .NET 10 SDK. For Visual Studio development, use
-Visual Studio 2026 with the .NET desktop development workload.
+Running CamControl requires Windows and the .NET 10 SDK. For Visual Studio
+development, use Visual Studio 2026 with the .NET desktop development workload.
 `global.json` selects a stable .NET 10 SDK and allows newer .NET 10 feature bands.
 
 ```powershell
@@ -131,6 +131,16 @@ dotnet run --project CamControl/CamControl.csproj -c Debug
 
 Debug builds send commands to `http://localhost:8080/`. Release builds use the
 configured camera IP and can move a real camera when started or closed.
+
+### Codex Cloud
+
+Start from the current `origin/develop` checkout and follow
+[`AGENTS.md`](AGENTS.md). The release checks in the
+[branch workflow](docs/branch-workflow.md) use Python and Git. The settings
+and service check targets standard .NET 10 and needs UDP loopback for its ONVIF
+test. Use the existing GitHub Actions Windows workflow for the solution build,
+WPF checks and MSIX packaging. Interactive WPF checks and real-camera testing
+use a Windows machine, with access to the camera network for hardware checks.
 
 ## Running a build
 
