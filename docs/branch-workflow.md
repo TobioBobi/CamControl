@@ -47,6 +47,46 @@ Die CI lädt die Git-Historie für den Versionsvergleich. Auf einem Push nach
 `master` vergleicht sie mit dem vorherigen `master`-Commit; beim manuellen
 Prüflauf auf `master` prüft sie die Konsistenz des bestehenden Releases.
 
+## Windows-Checks vor dem Pull Request
+
+Wenn du für die Windows-Prüfungen GitHub Actions nutzt, pushe den vorbereiteten
+Arbeitsbranch und starte den vorhandenen Workflow für genau diesen Branch.
+Ersetze den Beispielbranch durch den gepushten Branch.
+
+```bash
+gh workflow run dotnet-desktop.yml --repo TobioBobi/CamControl --ref feature/mein-arbeitsbranch
+```
+
+Alternativ unter **Actions → Build and tests → Run workflow** den Arbeitsbranch
+auswählen. Die Ausführung muss zum gepushten Commit gehören. Prüfe den
+Windows-Build, die Tests und das MSIX-Paket anhand dieses Laufs.
+
+## Review und Abschluss
+
+1. Nach den vorgesehenen Prüfungen und dem lokalen Code-Review den Branch
+   fertig vorbereiten. Nach ausdrücklicher Freigabe den PR nach `develop`
+   erstellen. Falls verfügbar, für die Beschreibung den PR-Skill verwenden.
+2. Das GitHub-Review von `chatgpt-codex-connector` am geprüften Commit auswerten.
+   Ein eindeutig zugehöriges Daumen-hoch zählt als Review ohne Findings.
+   Ausbleibende Kommentare oder alte Reaktionen reichen dafür nicht.
+   Bei fehlendem oder fehlgeschlagenem Review bleibt der PR offen.
+   Nach 20 Minuten ohne Abschluss den Blocker melden. Bei erkennbarem
+   Fortschritt im laufenden Review weiter warten.
+3. Berechtigte Findings beheben, passend prüfen und die Korrekturen pushen.
+   Nachweisliche Fehlalarme im PR begründen. Bei fachlicher Unsicherheit vor
+   dem Merge anhalten. Nach diesen Korrekturen genügt das ausgewertete
+   ursprüngliche Review, solange die GitHub-Regeln den Merge erlauben.
+4. Vor dem Merge den Erfolg aller relevanten CI-Prüfungen für den aktuellen
+   PR-Stand sowie die GitHub-Merge-Voraussetzungen prüfen. Für einen freigegebenen
+   Implementierungsablauf Auto-Merge verwenden, sofern verfügbar, oder regulär
+   mergen, sobald alle Voraussetzungen erfüllt sind. Für den Merge nach
+   `master` gilt die gesonderte Freigabe zur Store-Veröffentlichung.
+5. Den PR bis zum tatsächlichen Merge verfolgen. CI-Fehler aus der Änderung
+   beheben, passend prüfen und die Checks für den neuen Commit abwarten.
+   Nach dem Merge prüfen, ob das zugehörige erledigte Issue geschlossen ist,
+   und es bei Bedarf gemäß
+   [Issue-Anleitung](agents/issue-tracker.md) schließen.
+
 ## Eine gesammelte Version veröffentlichen
 
 Version, Dokumentation und Versionshinweise sind bereits auf `develop`

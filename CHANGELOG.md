@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.5.1 – in Vorbereitung
+
+- Entwicklungsanleitung für Codex Cloud und Windows-Prüfungen vor dem Pull
+  Request ergänzt.
+
+Hinweise zur Vorbereitung: [Release 1.5.1](docs/release-1.5.1.md).
+
 ## 1.5.0 – vorbereitet am 22. November 2026
 
 - Kameras per ONVIF im lokalen Netzwerk finden und auswählen.
