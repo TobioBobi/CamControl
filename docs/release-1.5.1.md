@@ -2,8 +2,9 @@
 
 In Vorbereitung. App-Version **1.5.1**, MSIX-Version **1.5.1.0**.
 
-Den vorläufigen Store-Text vor dem Release-PR nach `master` durch die
-Nutzeränderungen der gesammelten Version ersetzen.
+Im nächsten PR nach `develop` mit einer sichtbaren Produktänderung den
+vorläufigen Store-Text durch die Beschreibung dieser Änderung ersetzen.
+Weitere Nutzeränderungen in ihrem jeweiligen PR ergänzen.
 
 ## Text für „Neu in dieser Version“
 
