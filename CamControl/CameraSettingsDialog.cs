@@ -146,7 +146,11 @@ internal sealed class CameraSettingsDialog : AppWindow
         AutomationProperties.SetName(LanguageChoice, Texts.Settings_Language);
         pages[SettingsPage.Language] = Ui.Stack(Ui.Heading(Texts.Settings_Language), LanguageChoice, SaveLanguage, languageFeedback,
             Ui.Text(Texts.Language_Description, "MutedBrush"));
-        foreach (var id in pages.Keys) Navigation.Items.Add(new ListBoxItem { Content = new TextBlock { Text = PageTitle(id), TextWrapping = TextWrapping.Wrap }, Tag = id });
+        foreach (var id in pages.Keys)
+        {
+            if (session?.IsCamDummy == true && id is SettingsPage.Camera or SettingsPage.Demo) continue;
+            Navigation.Items.Add(new ListBoxItem { Content = new TextBlock { Text = PageTitle(id), TextWrapping = TextWrapping.Wrap }, Tag = id });
+        }
         Navigation.SelectionChanged += (_, _) => { var key = (SettingsPage)((ListBoxItem)Navigation.SelectedItem).Tag; if (page.Content is ScrollViewer previous) previous.Content = null; page.Content = Ui.Scroll(pages[key]); UpdateAddress(); };
         var body = new Grid(); body.ColumnDefinitions.Add(new() { Width = new(185) }); body.ColumnDefinitions.Add(new());
         Navigation.Margin = new(8); Navigation.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Disabled); body.Children.Add(Navigation);

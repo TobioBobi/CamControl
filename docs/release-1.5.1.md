@@ -7,11 +7,12 @@ vorläufigen Store-Text durch die Beschreibung dieser Änderung ersetzen.
 Weitere Nutzeränderungen in ihrem jeweiligen PR ergänzen.
 
 Für lokale Entwicklungstests zeigt CamDummy die aktuelle Blickrichtung und den
-Zoom in einem mitgelieferten 360°-Innenraumpanorama. Die Steuerung läuft über
-den vorhandenen Debug-Start von CamControl.
+Zoom in einem mitgelieferten 360°-Innenraumpanorama. Der Startparameter
+`--camdummy` verbindet CamControl direkt mit der virtuellen PTZ-Kamera.
 Die Presets 1–6 und 9 sind in CamDummy vorbelegt. In CamControl gespeicherte
 Blickrichtungen und Zoomstufen bleiben in CamDummy über Neustarts hinweg
-abrufbar.
+abrufbar. Die Preset-Tastenzuordnungen sowie Start- und Endpresets von CamControl
+werden für CamDummy separat gespeichert.
 
 ## Text für „Neu in dieser Version“
 

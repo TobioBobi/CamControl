@@ -14,8 +14,9 @@ internal static class Theme
         Preference = preference;
         Apply();
     }
-    public static void Initialize()
+    public static void Initialize(string? path = null)
     {
+        Preference = AppearanceSettings.Load(path);
         Apply();
         SystemEvents.UserPreferenceChanged += PreferenceChanged;
         SystemParameters.StaticPropertyChanged += ParametersChanged;

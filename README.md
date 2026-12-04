@@ -121,23 +121,20 @@ be started manually. It also builds an unsigned self-contained x64 MSIX test
 package and uploads it as an artifact. See [MSIX build and installation](docs/msix.md)
 for local test signing and preparation of a Store package.
 
-For local camera simulation, run CamDummy and start CamControl in Debug mode
-in another terminal:
+For local camera simulation, run CamDummy and start CamControl with
+`--camdummy` in another terminal:
 
 ```powershell
 dotnet run --project CamDummy/CamDummy.csproj
-dotnet run --project CamControl/CamControl.csproj -c Debug
+dotnet run --project CamControl/CamControl.csproj -- --camdummy
 ```
 
-CamDummy opens a window with a perspective view of the bundled indoor panorama.
-In CamControl, hold the direction or zoom buttons and release them to stop.
-Keep CamDummy's window open while controlling the view.
-
-Debug builds send commands to `http://localhost:8080/`. Use a manual camera
-configuration for this test (for example `127.0.0.1` in a fresh Windows profile).
-An existing ONVIF configuration still runs discovery before enabling the controls.
-Release builds use the configured camera IP and can move a real camera when
-started or closed.
+CamControl connects directly to CamDummy on `http://localhost:8080/` and keeps
+the test settings in `%LOCALAPPDATA%\CamControl\CamDummy`. Choose the start and
+end presets in CamControl's automatic positions settings. Keep CamDummy open
+when opening and closing CamControl to see the presets recalled in the panorama.
+The flag works in Debug and Release. Without it, normal camera operation in
+either build can move the configured camera, including on startup or shutdown.
 
 ### Codex Cloud
 

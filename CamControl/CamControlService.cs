@@ -11,6 +11,7 @@ namespace CamControl
         private readonly Func<CancellationToken, Task<IReadOnlyList<DiscoveredCamera>>> discover;
         private readonly Action<CameraTarget>? rememberAddress;
         private readonly TimeSpan retryDelay;
+        private readonly Uri? localCommandAddress;
         private Uri? cameraAddress;
         private CancellationTokenSource? discoveryCancellation;
         private Task<bool>? pendingDiscovery;
@@ -35,14 +36,21 @@ namespace CamControl
 
         internal CamControlService(HttpClient httpClient, CameraTarget target,
             Func<CancellationToken, Task<IReadOnlyList<DiscoveredCamera>>> discover,
-            Action<CameraTarget>? rememberAddress, TimeSpan retryDelay)
+            Action<CameraTarget>? rememberAddress, TimeSpan retryDelay, Uri? localCommandAddress = null, bool ownsClient = false)
         {
             _httpClient = httpClient;
             this.discover = discover;
             this.rememberAddress = rememberAddress;
             this.retryDelay = retryDelay;
+            this.localCommandAddress = localCommandAddress;
+            this.ownsClient = ownsClient;
             SetTarget(target);
         }
+
+        internal static CamControlService ForCamDummy() => new(
+            new HttpClient(new HttpClientHandler { UseProxy = false }) { Timeout = TimeSpan.FromSeconds(10) },
+            new CameraTarget("127.0.0.1"), OnvifDiscovery.FindAsync, null,
+            TimeSpan.FromSeconds(5), new Uri("http://localhost:8080/"), ownsClient: true);
 
         public void SetCameraIp(string ip) => SetTarget(new(ip));
 
@@ -53,20 +61,13 @@ namespace CamControl
 
             CancelDiscovery();
             Target = target with { Ip = normalizedIp };
-            cameraAddress = Target.DeviceId == null ? CommandAddress(Target.Ip) : null;
+            cameraAddress = localCommandAddress ?? (Target.DeviceId == null ? CommandAddress(Target.Ip) : null);
             recoveryStopsNeeded = false;
             CameraUnreachable = false;
             ConnectionChanged?.Invoke();
         }
 
-        private static Uri CommandAddress(string ip)
-        {
-#if DEBUG
-            return new Uri("http://localhost:8080/");
-#else
-            return new Uri($"http://{ip}/");
-#endif
-        }
+        private static Uri CommandAddress(string ip) => new($"http://{ip}/");
 
         public Task<bool> ResolveCameraAsync()
         {
