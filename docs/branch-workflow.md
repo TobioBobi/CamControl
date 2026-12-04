@@ -67,11 +67,11 @@ Windows-Build, die Tests und das MSIX-Paket anhand dieses Laufs.
    fertig vorbereiten. Nach ausdrücklicher Freigabe den PR nach `develop`
    erstellen. Falls verfügbar, für die Beschreibung den PR-Skill verwenden.
 2. In der **Codex Review Summary** von `chatgpt-codex-connector` den Status,
-   den geprüften Commit und den Review-Auslöser prüfen. Der Commit muss mit
-   dem Head-Commit des PRs zum Start des erwarteten Review-Durchlaufs
-   übereinstimmen. Ein Daumen-hoch des Bots aus diesem Durchlauf zählt als
-   Review ohne Findings, wenn die Zusammenfassung den Durchlauf als abgeschlossen
-   ausweist.
+   den geprüften Commit und den Review-Auslöser prüfen. Ein GitHub-Review des
+   Bots mit Commit-Angabe kann dieselbe Zuordnung belegen. Der geprüfte Commit
+   muss mit dem Head-Commit des PRs zum Start des erwarteten Durchlaufs
+   übereinstimmen. Ein Daumen-hoch des Bots zählt als Review ohne Findings,
+   wenn es diesem Durchlauf eindeutig zugeordnet ist.
    Bei fehlendem oder fehlgeschlagenem Review bleibt der PR offen.
    Nach 20 Minuten ohne Abschluss den Blocker melden. Bei erkennbarem
    Fortschritt im laufenden Review weiter warten.
