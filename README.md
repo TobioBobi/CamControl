@@ -108,9 +108,8 @@ previews into `artifacts/ui-preview`. See [the settings and service tests](Tests
 and [the UI tests](Tests/CameraUiCheck/README.md) for coverage.
 
 Changes follow `feature/*` or `fix/*` → `develop` → `master`. Start work from
-`develop` and target feature/fix pull requests at `develop`. Create a new pull request
-(including drafts) only after the user explicitly approves it; branches, commits
-and pushes can be prepared independently. Prepare the shared
+`develop` and target feature/fix pull requests at `develop`. Follow the linked
+branch workflow for review and pull request creation. Prepare the shared
 release version, manifest, changelog and release notes in those branches. Features
 in the same release use the same target version. CI checks release preparation
 before merging; merging the tested batch into `master` is the only publication
@@ -130,8 +129,15 @@ dotnet run --project CamDummy/CamDummy.csproj
 dotnet run --project CamControl/CamControl.csproj -c Debug
 ```
 
-Debug builds send commands to `http://localhost:8080/`. Release builds use the
-configured camera IP and can move a real camera when started or closed.
+CamDummy opens a window with a perspective view of the bundled indoor panorama.
+In CamControl, hold the direction or zoom buttons and release them to stop.
+Keep CamDummy's window open while controlling the view.
+
+Debug builds send commands to `http://localhost:8080/`. Use a manual camera
+configuration for this test (for example `127.0.0.1` in a fresh Windows profile).
+An existing ONVIF configuration still runs discovery before enabling the controls.
+Release builds use the configured camera IP and can move a real camera when
+started or closed.
 
 ### Codex Cloud
 
