@@ -1,17 +1,11 @@
 # Projektworkflow
 
-- Für Implementierung, Windows-CI, Review, Merge und Issue-Abschluss den
+- Für Implementierung, Windows-CI, PR-Erstellung, Review, Merge und Issue-Abschluss den
   [Branch-Workflow](docs/branch-workflow.md) lesen. Für die Wahl der Prüfungen
   unter Windows oder in Codex Cloud siehe [README](README.md#development).
 - Projektinformationen aus dem Git-Checkout und GitHub beziehen. Dateien,
   CLI und APIs für Quellcode, Logs und Status bevorzugen. UI-Automation für
   visuelle Abnahme oder Schritte ohne geeignete Schnittstelle verwenden.
-
-- Neue Pull Requests (auch Drafts) nur nach ausdrücklichem Okay des Nutzers
-  erstellen. Branches anlegen, Änderungen implementieren, prüfen, committen
-  und pushen bleiben autonom erlaubt. Vor der PR-Freigabe den fertigen Stand
-  vorbereiten, da das bei PR-Erstellung gestartete Review spätere Commits
-  nicht erneut prüft.
 
 - Änderungen auf `feature/...` oder `fix/...` von `develop` entwickeln und per
   Pull Request nach `develop` bringen. Veröffentlichungen erfolgen durch Merge

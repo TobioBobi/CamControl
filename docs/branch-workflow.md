@@ -7,10 +7,9 @@ gesammelt:
 feature/* oder fix/* → develop → master → Microsoft Store
 ```
 
-Neue Pull Requests einschließlich Drafts werden erst nach ausdrücklichem Okay
-des Nutzers angelegt. Branches, Implementierung, Prüfungen, Commits und Pushes
-werden vorher fertig vorbereitet. Das bei PR-Erstellung gestartete Code-Review
-prüft spätere Commits nicht erneut.
+Branches, Implementierung, Prüfungen, Commits und Pushes werden vor dem Pull
+Request fertig vorbereitet. Für andere Zielbranches als `develop` ist zur
+Erstellung eines PRs einschließlich Drafts eine ausdrückliche Freigabe nötig.
 
 ## Änderungen entwickeln und prüfen
 
@@ -63,14 +62,15 @@ Windows-Build, die Tests und das MSIX-Paket anhand dieses Laufs.
 
 ## Review und Abschluss
 
-1. Vor der PR-Freigabe die vorgesehenen Prüfungen abschließen und den finalen
+1. Vor der PR-Erstellung die vorgesehenen Prüfungen abschließen und den finalen
    Diff unabhängig gegen die Projektregeln und die vereinbarten Anforderungen
    prüfen lassen. Bei Dokumentationsänderungen Aussagen über Voraussetzungen
    und Abläufe mit den einschlägigen Anleitungen, Skripten oder der CI-Definition
-   abgleichen. Berechtigte Befunde beheben und die Korrekturen prüfen lassen.
-   In der Bitte um Freigabe den geprüften Commit und das Ergebnis nennen.
-   Nach ausdrücklicher Freigabe den PR nach `develop` für diesen Stand erstellen.
-   Falls verfügbar, für die Beschreibung den PR-Skill verwenden.
+   abgleichen. Berechtigte Befunde beheben und die Korrekturen unabhängig prüfen
+   lassen. Sobald das Review für den gepushten Commit keine offenen Befunde
+   ergibt, den PR nach `develop` eigenständig erstellen. Das beim Öffnen
+   gestartete externe Review prüft spätere Commits nicht erneut. Falls verfügbar,
+   für die Beschreibung den PR-Skill verwenden.
 2. In der **Codex Review Summary** von `chatgpt-codex-connector` den Status,
    den geprüften Commit und den Review-Auslöser prüfen. Ein GitHub-Review des
    Bots mit Commit-Angabe kann dieselbe Zuordnung belegen. Der geprüfte Commit

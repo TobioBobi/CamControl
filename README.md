@@ -108,9 +108,8 @@ previews into `artifacts/ui-preview`. See [the settings and service tests](Tests
 and [the UI tests](Tests/CameraUiCheck/README.md) for coverage.
 
 Changes follow `feature/*` or `fix/*` → `develop` → `master`. Start work from
-`develop` and target feature/fix pull requests at `develop`. Create a new pull request
-(including drafts) only after the user explicitly approves it; branches, commits
-and pushes can be prepared independently. Prepare the shared
+`develop` and target feature/fix pull requests at `develop`. Follow the linked
+branch workflow for review and pull request creation. Prepare the shared
 release version, manifest, changelog and release notes in those branches. Features
 in the same release use the same target version. CI checks release preparation
 before merging; merging the tested batch into `master` is the only publication

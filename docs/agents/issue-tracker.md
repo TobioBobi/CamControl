@@ -40,5 +40,4 @@ beschreiben dieselben Aktionen.
 „Fetch the relevant ticket“ bedeutet: das zugehörige GitHub Issue
 einschließlich Kommentaren, Labels und Abhängigkeiten lesen.
 
-Die Regeln aus AGENTS.md gelten weiterhin, insbesondere die
-ausdrückliche Nutzerfreigabe vor dem Erstellen neuer Pull Requests.
+Für die Erstellung von Pull Requests gilt der [Branch-Workflow](../branch-workflow.md).
