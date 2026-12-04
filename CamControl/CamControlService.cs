@@ -48,7 +48,7 @@ namespace CamControl
         }
 
         internal static CamControlService ForCamDummy() => new(
-            new HttpClient(new HttpClientHandler { UseProxy = false }) { Timeout = TimeSpan.FromSeconds(10) },
+            new HttpClient(new HttpClientHandler { UseProxy = false, AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(10) },
             new CameraTarget("127.0.0.1"), OnvifDiscovery.FindAsync, null,
             TimeSpan.FromSeconds(5), new Uri("http://localhost:8080/"), ownsClient: true);
 

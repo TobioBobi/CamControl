@@ -133,8 +133,9 @@ CamControl connects directly to CamDummy on `http://localhost:8080/` and keeps
 the test settings in `%LOCALAPPDATA%\CamControl\CamDummy`. Choose the start and
 end presets in CamControl's automatic positions settings. Keep CamDummy open
 when opening and closing CamControl to see the presets recalled in the panorama.
-The flag works in Debug and Release. Without it, normal camera operation in
-either build can move the configured camera, including on startup or shutdown.
+The flag works in Debug and Release. A plain Debug start also opens CamDummy
+mode. A plain Release start uses the normal camera configuration and can move
+the configured camera on startup or shutdown.
 
 ### Codex Cloud
 

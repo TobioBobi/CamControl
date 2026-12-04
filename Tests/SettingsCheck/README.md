@@ -7,7 +7,7 @@ dotnet run --project Tests/SettingsCheck/SettingsCheck.csproj -c Release
 Uses .NET 10 without a UI framework. Source links exercise the production
 settings, HTTP service, error runner and demo simulation. Fake handlers and
 temporary files in the build directory prevent real camera commands or changes
-to user configuration. Use Release because Debug intentionally selects CamDummy.
+to user configuration. The command above matches the Release check in CI.
 
 Covers IPv4 validation and normalization; settings persistence, fallback and
 migration; configurable preset names/numbers; automatic-position defaults and
