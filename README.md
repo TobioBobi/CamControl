@@ -91,8 +91,9 @@ with `Strings.de.resx` and `Strings.es.resx`. Both C# and XAML use the shared `T
 
 ## Development
 
-Running CamControl requires Windows and the .NET 10 SDK. For Visual Studio
-development, use Visual Studio 2026 with the .NET desktop development workload.
+Developing CamControl from source requires the .NET 10 SDK. Use Windows to run
+the WPF app and its UI checks. For Visual Studio development, use Visual Studio
+2026 with the .NET desktop development workload.
 `global.json` selects a stable .NET 10 SDK and allows newer .NET 10 feature bands.
 
 ```powershell
