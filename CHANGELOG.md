@@ -4,6 +4,8 @@
 
 - Entwicklungsanleitung für Codex Cloud und Windows-Prüfungen vor dem Pull
   Request ergänzt.
+- CamDummy zeigt für lokale PTZ-Tests mit dem Debug-Build ein steuerbares
+  360°-Innenraumpanorama.
 
 Hinweise zur Vorbereitung: [Release 1.5.1](docs/release-1.5.1.md).
 

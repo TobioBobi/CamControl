@@ -130,8 +130,15 @@ dotnet run --project CamDummy/CamDummy.csproj
 dotnet run --project CamControl/CamControl.csproj -c Debug
 ```
 
-Debug builds send commands to `http://localhost:8080/`. Release builds use the
-configured camera IP and can move a real camera when started or closed.
+CamDummy opens a window with a perspective view of the bundled indoor panorama.
+In CamControl, hold the direction or zoom buttons and release them to stop.
+Keep CamDummy's window open while controlling the view.
+
+Debug builds send commands to `http://localhost:8080/`. Use a manual camera
+configuration for this test (for example `127.0.0.1` in a fresh Windows profile).
+An existing ONVIF configuration still runs discovery before enabling the controls.
+Release builds use the configured camera IP and can move a real camera when
+started or closed.
 
 ### Codex Cloud
 
