@@ -7,10 +7,9 @@ gesammelt:
 feature/* oder fix/* → develop → master → Microsoft Store
 ```
 
-Neue Pull Requests einschließlich Drafts werden erst nach ausdrücklichem Okay
-des Nutzers angelegt. Branches, Implementierung, Prüfungen, Commits und Pushes
-werden vorher fertig vorbereitet. Das bei PR-Erstellung gestartete Code-Review
-prüft spätere Commits nicht erneut.
+Branches, Implementierung, Prüfungen, Commits und Pushes werden vor dem Pull
+Request fertig vorbereitet. Für andere Zielbranches als `develop` ist zur
+Erstellung eines PRs einschließlich Drafts eine ausdrückliche Freigabe nötig.
 
 ## Änderungen entwickeln und prüfen
 
@@ -46,6 +45,55 @@ python -m unittest discover -s Tests/StoreSubmissionCheck -v
 Die CI lädt die Git-Historie für den Versionsvergleich. Auf einem Push nach
 `master` vergleicht sie mit dem vorherigen `master`-Commit; beim manuellen
 Prüflauf auf `master` prüft sie die Konsistenz des bestehenden Releases.
+
+## Windows-Checks vor dem Pull Request
+
+Wenn du für die Windows-Prüfungen GitHub Actions nutzt, pushe den vorbereiteten
+Arbeitsbranch und starte den vorhandenen Workflow für genau diesen Branch.
+Ersetze den Beispielbranch durch den gepushten Branch.
+
+```bash
+gh workflow run dotnet-desktop.yml --repo TobioBobi/CamControl --ref feature/mein-arbeitsbranch
+```
+
+Alternativ unter **Actions → Build and tests → Run workflow** den Arbeitsbranch
+auswählen. Die Ausführung muss zum gepushten Commit gehören. Prüfe den
+Windows-Build, die Tests und das MSIX-Paket anhand dieses Laufs.
+
+## Review und Abschluss
+
+1. Vor der PR-Erstellung die vorgesehenen Prüfungen abschließen und den finalen
+   Diff unabhängig gegen die Projektregeln und die vereinbarten Anforderungen
+   prüfen lassen. Bei Dokumentationsänderungen Aussagen über Voraussetzungen
+   und Abläufe mit den einschlägigen Anleitungen, Skripten oder der CI-Definition
+   abgleichen. Berechtigte Befunde beheben und die Korrekturen unabhängig prüfen
+   lassen. Sobald das Review für den gepushten Commit keine offenen Befunde
+   ergibt, den PR nach `develop` eigenständig erstellen. Das beim Öffnen
+   gestartete externe Review prüft spätere Commits nicht erneut. Falls verfügbar,
+   für die Beschreibung den PR-Skill verwenden.
+2. In der **Codex Review Summary** von `chatgpt-codex-connector` den Status,
+   den geprüften Commit und den Review-Auslöser prüfen. Ein GitHub-Review des
+   Bots mit Commit-Angabe kann dieselbe Zuordnung belegen. Der geprüfte Commit
+   muss mit dem Head-Commit des PRs zum Start des erwarteten Durchlaufs
+   übereinstimmen. Ein Daumen-hoch des Bots zählt als Review ohne Findings,
+   wenn es diesem Durchlauf eindeutig zugeordnet ist.
+   Bei fehlendem oder fehlgeschlagenem Review bleibt der PR offen.
+   Nach 20 Minuten ohne Abschluss den Blocker melden. Bei erkennbarem
+   Fortschritt im laufenden Review weiter warten.
+3. Berechtigte Findings beheben, passend prüfen und die Korrekturen pushen.
+   Nachweisliche Fehlalarme im PR begründen. Bei fachlicher Unsicherheit vor
+   dem Merge anhalten. Nach diesen Korrekturen genügt das ausgewertete
+   ursprüngliche Review, solange die GitHub-Regeln den Merge erlauben.
+4. Vor dem Merge den Erfolg aller relevanten CI-Prüfungen für den aktuellen
+   PR-Stand sowie die GitHub-Merge-Voraussetzungen prüfen. Für einen freigegebenen
+   Implementierungsablauf Auto-Merge verwenden, sofern verfügbar, oder regulär
+   mergen, sobald alle Voraussetzungen erfüllt sind. Für den Merge nach
+   `master` gilt die gesonderte Freigabe zur Store-Veröffentlichung.
+5. Den PR bis zum tatsächlichen Merge verfolgen. CI-Fehler aus der Änderung
+   beheben, passend prüfen und die Checks für den neuen Commit abwarten.
+   Nach dem Merge prüfen, ob das zugehörige erledigte Issue geschlossen ist,
+   und es bei Bedarf gemäß
+   [Issue-Anleitung](agents/issue-tracker.md) schließen.
 
 ## Eine gesammelte Version veröffentlichen
 

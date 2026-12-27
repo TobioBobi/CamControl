@@ -208,6 +208,12 @@ Kamerapreset {1}</value>
   <data name="Demo_Ready" xml:space="preserve">
     <value>Bereit</value>
   </data>
+  <data name="Demo_Label" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Preset_DefaultName" xml:space="preserve">
+    <value>Preset {0}</value>
+  </data>
   <data name="Demo_CustomPreset" xml:space="preserve">
     <value>Eigenes Preset {0}</value>
   </data>
@@ -397,7 +403,7 @@ Demo-Modus
 Unter „Demo-Modus“ ohne Kamera ausprobieren. Links: Bühne mit Bildausschnitt; rechts: simuliertes Kamerabild, kein Live-Video. Es werden keine Netzwerkbefehle gesendet. Demo-Namen, Zuordnungen, Positionen und Automatik gelten nur für die Sitzung; deine Kameraeinstellungen bleiben erhalten.
 
 Sprache
-Unter „Sprache / Language“ Windows-Einstellung, Deutsch, English oder Español auswählen und speichern. Die Sprache wird beim nächsten App-Start übernommen. Nicht unterstützte Windows-Sprachen verwenden Englisch.
+Unter „Sprache / Language“ Windows-Einstellung, Deutsch, English, Español, Italiano oder Русский auswählen und speichern. Die Sprache wird beim nächsten App-Start übernommen. Nicht unterstützte Windows-Sprachen verwenden Englisch.
 
 Verbindungsprobleme
 IP-Adresse, Netzwerk und Stromversorgung prüfen. HTTP-Fehler können auf eine inkompatible Kamerasteuerung hinweisen.

@@ -16,7 +16,7 @@ internal static partial class Program
         var automatic = new CameraTarget(camera.Ip, camera.DeviceId);
         try
         {
-            string previews = Path.GetFullPath("artifacts/ui-preview/camera-setup");
+            string previews = Path.GetFullPath("artifacts/ui-preview/" + System.Globalization.CultureInfo.CurrentUICulture.Name + "/camera-setup");
             Directory.CreateDirectory(previews);
             foreach (var (configured, save) in new[] { (false, false), (false, true), (true, false), (true, true) })
             {
@@ -62,6 +62,7 @@ internal static partial class Program
                         results.SelectedIndex == -1 && !dialog.SaveAddress.IsEnabled,
                         "Multiple cameras did not require a new explicit selection");
                     results.SelectedIndex = 1;
+                    if (!configured && !save) Screenshot(dialog, Path.Combine(previews, "results.png"));
                     Check(dialog.SaveAddress.IsEnabled && (configured ? CameraSettings.LoadTarget(file) == manual : !File.Exists(file)),
                         "Selecting a result applied it early or could not change mode at the same IP");
                     if (save) dialog.SaveCamera(); else dialog.Close();

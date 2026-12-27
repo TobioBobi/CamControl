@@ -3,7 +3,9 @@
 Issues und Spezifikationen liegen in GitHub Issues:
 https://github.com/TobioBobi/CamControl
 
-Verwende die GitHub CLI (`gh`) aus diesem Repository.
+Verwende die GitHub CLI (`gh`) aus diesem Repository oder den GitHub-Connector
+mit dem expliziten Ziel `TobioBobi/CamControl`. Die folgenden CLI-Beispiele
+beschreiben dieselben Aktionen.
 
 ## Konventionen
 
@@ -38,5 +40,4 @@ Verwende die GitHub CLI (`gh`) aus diesem Repository.
 „Fetch the relevant ticket“ bedeutet: das zugehörige GitHub Issue
 einschließlich Kommentaren, Labels und Abhängigkeiten lesen.
 
-Die Regeln aus AGENTS.md gelten weiterhin, insbesondere die
-ausdrückliche Nutzerfreigabe vor dem Erstellen neuer Pull Requests.
+Für die Erstellung von Pull Requests gilt der [Branch-Workflow](../branch-workflow.md).

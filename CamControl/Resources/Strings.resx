@@ -208,6 +208,12 @@ Camera preset {1}</value>
   <data name="Demo_Ready" xml:space="preserve">
     <value>Ready</value>
   </data>
+  <data name="Demo_Label" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Preset_DefaultName" xml:space="preserve">
+    <value>Preset {0}</value>
+  </data>
   <data name="Demo_CustomPreset" xml:space="preserve">
     <value>Custom preset {0}</value>
   </data>
@@ -397,7 +403,7 @@ Demo mode
 Try the app without a camera under “Demo mode”. Left: stage and camera frame; right: simulated camera image, no live video. No network commands are sent. Demo names, assignments, positions and automatic positions apply to this session only; your camera settings are preserved.
 
 Language
-Under “Language / Sprache”, choose the Windows setting, Deutsch, English or Español and save. The language will be applied the next time you start the app. Unsupported Windows languages use English.
+Under “Language / Sprache”, choose the Windows setting, Deutsch, English, Español, Italiano or Русский and save. The language will be applied the next time you start the app. Unsupported Windows languages use English.
 
 Connection problems
 Check the IP address, network and power supply. HTTP errors may indicate an incompatible camera interface.

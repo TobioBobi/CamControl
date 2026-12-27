@@ -126,6 +126,8 @@ internal sealed class CameraSettingsDialog : AppWindow
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.German, "Deutsch"));
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.English, "English"));
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.Spanish, "Español"));
+        LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.Italian, "Italiano"));
+        LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.Russian, "Русский"));
         AppLanguage selectedLanguage = LanguageSettings.Load(languagePath);
         LanguageChoice.SelectedItem = LanguageChoice.Items.Cast<LanguageChoiceItem>().Single(item => item.Value == selectedLanguage);
         var languageFeedback = Ui.Text("");
@@ -146,7 +148,11 @@ internal sealed class CameraSettingsDialog : AppWindow
         AutomationProperties.SetName(LanguageChoice, Texts.Settings_Language);
         pages[SettingsPage.Language] = Ui.Stack(Ui.Heading(Texts.Settings_Language), LanguageChoice, SaveLanguage, languageFeedback,
             Ui.Text(Texts.Language_Description, "MutedBrush"));
-        foreach (var id in pages.Keys) Navigation.Items.Add(new ListBoxItem { Content = new TextBlock { Text = PageTitle(id), TextWrapping = TextWrapping.Wrap }, Tag = id });
+        foreach (var id in pages.Keys)
+        {
+            if (session?.IsCamDummy == true && id is SettingsPage.Camera or SettingsPage.Demo) continue;
+            Navigation.Items.Add(new ListBoxItem { Content = new TextBlock { Text = PageTitle(id), TextWrapping = TextWrapping.Wrap }, Tag = id });
+        }
         Navigation.SelectionChanged += (_, _) => { var key = (SettingsPage)((ListBoxItem)Navigation.SelectedItem).Tag; if (page.Content is ScrollViewer previous) previous.Content = null; page.Content = Ui.Scroll(pages[key]); UpdateAddress(); };
         var body = new Grid(); body.ColumnDefinitions.Add(new() { Width = new(185) }); body.ColumnDefinitions.Add(new());
         Navigation.Margin = new(8); Navigation.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Disabled); body.Children.Add(Navigation);
@@ -333,7 +339,7 @@ internal sealed class CameraSettingsDialog : AppWindow
             {
                 int? selected = combo.Items.Count == 0 ? saved : Selection(combo);
                 combo.Items.Clear(); combo.Items.Add(new PresetChoice(null, Texts.Automatic_None));
-                foreach (int n in CameraSession.Buttons) combo.Items.Add(new PresetChoice(n, PresetSettings.Caption(n, session?.Names[n] ?? $"Preset {n}")));
+                foreach (int n in CameraSession.Buttons) combo.Items.Add(new PresetChoice(n, PresetSettings.Caption(n, session?.Names[n] ?? PresetSettings.DefaultName(n))));
                 combo.SelectedItem = combo.Items.Cast<PresetChoice>().Single(c => c.Number == selected);
             }
         }

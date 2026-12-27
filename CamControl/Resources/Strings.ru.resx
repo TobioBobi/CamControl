@@ -1,0 +1,461 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Изменить …</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="Common_System" xml:space="preserve">
+    <value>Язык Windows</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Settings_Camera" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="Settings_Presets" xml:space="preserve">
+    <value>Кнопки и пресеты</value>
+  </data>
+  <data name="Settings_Automatic" xml:space="preserve">
+    <value>Автопозиции</value>
+  </data>
+  <data name="Settings_Demo" xml:space="preserve">
+    <value>Демо-режим</value>
+  </data>
+  <data name="Settings_Help" xml:space="preserve">
+    <value>Справка и требования</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>О программе и приватности</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Язык / Language</value>
+  </data>
+  <data name="Camera_Address" xml:space="preserve">
+    <value>IP-адрес</value>
+  </data>
+  <data name="Camera_Requirements" xml:space="preserve">
+    <value>IPv4 · HTTP, порт 80 · Камера и ПК должны быть доступны по сети.</value>
+  </data>
+  <data name="Camera_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить настройку: {0}</value>
+  </data>
+  <data name="Camera_SetupFirst" xml:space="preserve">
+    <value>Сначала настройте камеру или запустите демо.</value>
+  </data>
+  <data name="Camera_InvalidIp" xml:space="preserve">
+    <value>Недопустимый IPv4-адрес.</value>
+  </data>
+  <data name="Preset_Description" xml:space="preserve">
+    <value>Изменяйте названия, номера пресетов и позиции камеры.</value>
+  </data>
+  <data name="Preset_Number" xml:space="preserve">
+    <value>Номер пресета камеры</value>
+  </data>
+  <data name="Preset_Name" xml:space="preserve">
+    <value>Название кнопки</value>
+  </data>
+  <data name="Preset_NameHint" xml:space="preserve">
+    <value>Название кнопки (1–32 символа)</value>
+  </data>
+  <data name="Preset_NumberHint" xml:space="preserve">
+    <value>0–89 или 100–254 · Номера должны быть уникальными для каждого пользователя.</value>
+  </data>
+  <data name="Preset_EditTitle" xml:space="preserve">
+    <value>Изменить пресет {0}</value>
+  </data>
+  <data name="Preset_SaveMapping" xml:space="preserve">
+    <value>Сохранить назначение</value>
+  </data>
+  <data name="Preset_Recall" xml:space="preserve">
+    <value>Вызвать позицию</value>
+  </data>
+  <data name="Preset_Save" xml:space="preserve">
+    <value>Сохранить позицию</value>
+  </data>
+  <data name="Preset_SaveButton" xml:space="preserve">
+    <value>Сохранить позицию …</value>
+  </data>
+  <data name="Preset_Overwrite" xml:space="preserve">
+    <value>Перезаписать позицию</value>
+  </data>
+  <data name="Preset_OverwriteTitle" xml:space="preserve">
+    <value>Перезаписать позицию?</value>
+  </data>
+  <data name="Preset_Confirm" xml:space="preserve">
+    <value>Перезаписать пресет камеры {0} для «{1}»?</value>
+  </data>
+  <data name="Preset_Invalid" xml:space="preserve">
+    <value>Введите допустимое название и свободный номер от 0 до 89 или от 100 до 254.</value>
+  </data>
+  <data name="Preset_Saved" xml:space="preserve">
+    <value>Назначение сохранено. Позиция камеры не изменена.</value>
+  </data>
+  <data name="Preset_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить назначение: {0}</value>
+  </data>
+  <data name="Preset_StoreSent" xml:space="preserve">
+    <value>Команда сохранения отправлена. Проверьте кнопкой «Вызвать позицию».</value>
+  </data>
+  <data name="Preset_RecallSent" xml:space="preserve">
+    <value>Команда вызова позиции отправлена.</value>
+  </data>
+  <data name="Preset_Row" xml:space="preserve">
+    <value>{0}
+Пресет камеры {1}</value>
+  </data>
+  <data name="Preset_AccessibleName" xml:space="preserve">
+    <value>{0}, клавиша {1}</value>
+  </data>
+  <data name="Preset_InvalidMapping" xml:space="preserve">
+    <value>Недопустимое название или номер пресета. Каждый номер можно назначить только одной кнопке.</value>
+  </data>
+  <data name="Preset_InvalidNumbers" xml:space="preserve">
+    <value>Номера пресетов камеры должны быть допустимыми и уникальными.</value>
+  </data>
+  <data name="Preset_InvalidName" xml:space="preserve">
+    <value>Введите название длиной от 1 до 32 символов.</value>
+  </data>
+  <data name="Preset_InvalidNumber" xml:space="preserve">
+    <value>Недопустимый номер пресета.</value>
+  </data>
+  <data name="Preset_InvalidPosition" xml:space="preserve">
+    <value>Недопустимая позиция.</value>
+  </data>
+  <data name="Automatic_Description" xml:space="preserve">
+    <value>При желании задайте позиции для запуска и выхода. Без выбора камера не будет перемещаться автоматически.</value>
+  </data>
+  <data name="Automatic_Start" xml:space="preserve">
+    <value>При запуске</value>
+  </data>
+  <data name="Automatic_Exit" xml:space="preserve">
+    <value>При выходе</value>
+  </data>
+  <data name="Automatic_Save" xml:space="preserve">
+    <value>Сохранить автопозиции</value>
+  </data>
+  <data name="Automatic_None" xml:space="preserve">
+    <value>Без позиции</value>
+  </data>
+  <data name="Automatic_Saved" xml:space="preserve">
+    <value>Автопозиции сохранены.</value>
+  </data>
+  <data name="Automatic_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить выбор: {0}</value>
+  </data>
+  <data name="Demo_SwitchCamera" xml:space="preserve">
+    <value>Перейти к камере</value>
+  </data>
+  <data name="Demo_Start" xml:space="preserve">
+    <value>Запустить демо</value>
+  </data>
+  <data name="Demo_Active" xml:space="preserve">
+    <value>Демо-режим · Без сетевых команд. Изменения действуют только в текущем сеансе.</value>
+  </data>
+  <data name="Demo_Description" xml:space="preserve">
+    <value>Попробуйте перемещение, зум и пресеты без камеры. Настройки камеры сохраняются.</value>
+  </data>
+  <data name="Demo_AccessibleName" xml:space="preserve">
+    <value>Имитация сцены и кадра камеры, без прямой трансляции</value>
+  </data>
+  <data name="Demo_Overview" xml:space="preserve">
+    <value>Сцена и кадр камеры</value>
+  </data>
+  <data name="Demo_Zoom" xml:space="preserve">
+    <value>Имитация · Зум {0:0.0}×</value>
+  </data>
+  <data name="Demo_Status" xml:space="preserve">
+    <value>{0} · без прямой трансляции</value>
+  </data>
+  <data name="Demo_Speaker" xml:space="preserve">
+    <value>Докладчик</value>
+  </data>
+  <data name="Demo_Reader" xml:space="preserve">
+    <value>Чтец</value>
+  </data>
+  <data name="Demo_Screen" xml:space="preserve">
+    <value>Экран</value>
+  </data>
+  <data name="Demo_Table" xml:space="preserve">
+    <value>Стол</value>
+  </data>
+  <data name="Demo_Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Demo_Label" xml:space="preserve">
+    <value>Демо</value>
+  </data>
+  <data name="Preset_DefaultName" xml:space="preserve">
+    <value>Пресет {0}</value>
+  </data>
+  <data name="Demo_CustomPreset" xml:space="preserve">
+    <value>Пользовательский пресет {0}</value>
+  </data>
+  <data name="Demo_PresetSaved" xml:space="preserve">
+    <value>Пресет {0} сохранён</value>
+  </data>
+  <data name="Demo_MovementStopped" xml:space="preserve">
+    <value>Перемещение остановлено</value>
+  </data>
+  <data name="Demo_ZoomStopped" xml:space="preserve">
+    <value>Зум остановлен</value>
+  </data>
+  <data name="Demo_Focusing" xml:space="preserve">
+    <value>Фокусировка</value>
+  </data>
+  <data name="Demo_FocusStopped" xml:space="preserve">
+    <value>Фокусировка остановлена</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>Проект и поддержка на GitHub ↗</value>
+  </data>
+  <data name="About_BrowserFailed" xml:space="preserve">
+    <value>Не удалось открыть браузер: {0}</value>
+  </data>
+  <data name="About_Details" xml:space="preserve">
+    <value>CamControl · Версия {0}
+{1}
+Издатель: {2}</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Управление PTZ-камерой через HTTP-CGI</value>
+  </data>
+  <data name="About_PrivacyMissing" xml:space="preserve">
+    <value>Текст о конфиденциальности отсутствует в пакете приложения.</value>
+  </data>
+  <data name="Appearance_Dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="Appearance_Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Appearance_Save" xml:space="preserve">
+    <value>Применить оформление</value>
+  </data>
+  <data name="Appearance_Saved" xml:space="preserve">
+    <value>Оформление сохранено.</value>
+  </data>
+  <data name="Appearance_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить оформление: {0}</value>
+  </data>
+  <data name="Appearance_Scheme" xml:space="preserve">
+    <value>Цветовая схема</value>
+  </data>
+  <data name="Appearance_Description" xml:space="preserve">
+    <value>Применяется ко всем окнам и сохраняется после перезапуска. Контрастные темы Windows имеют приоритет.</value>
+  </data>
+  <data name="Language_Save" xml:space="preserve">
+    <value>Сохранить язык</value>
+  </data>
+  <data name="Language_Description" xml:space="preserve">
+    <value>Язык будет применён при следующем запуске приложения.</value>
+  </data>
+  <data name="Language_Saved" xml:space="preserve">
+    <value>Язык сохранён. Закройте и снова откройте приложение.</value>
+  </data>
+  <data name="Language_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить язык: {0}</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Добро пожаловать в CamControl</value>
+  </data>
+  <data name="Welcome_Demo" xml:space="preserve">
+    <value>Попробовать без камеры</value>
+  </data>
+  <data name="Welcome_Setup" xml:space="preserve">
+    <value>Настроить камеру</value>
+  </data>
+  <data name="Welcome_Description" xml:space="preserve">
+    <value>Настройте PTZ-камеру с HTTP-CGI или попробуйте приложение без камеры.</value>
+  </data>
+  <data name="Movement_Left" xml:space="preserve">
+    <value>Влево</value>
+  </data>
+  <data name="Movement_Right" xml:space="preserve">
+    <value>Вправо</value>
+  </data>
+  <data name="Movement_Up" xml:space="preserve">
+    <value>Вверх</value>
+  </data>
+  <data name="Movement_Down" xml:space="preserve">
+    <value>Вниз</value>
+  </data>
+  <data name="Movement_Title" xml:space="preserve">
+    <value>Перемещение</value>
+  </data>
+  <data name="Movement_HoldHint" xml:space="preserve">
+    <value>Удерживайте для движения
+Отпустите для остановки</value>
+  </data>
+  <data name="Zoom_InButton" xml:space="preserve">
+    <value>+
+Ближе</value>
+  </data>
+  <data name="Zoom_OutButton" xml:space="preserve">
+    <value>−
+Дальше</value>
+  </data>
+  <data name="Zoom_In" xml:space="preserve">
+    <value>Приблизить</value>
+  </data>
+  <data name="Zoom_Out" xml:space="preserve">
+    <value>Отдалить</value>
+  </data>
+  <data name="Zoom_Title" xml:space="preserve">
+    <value>Зум</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>⚙ Настройки</value>
+  </data>
+  <data name="Main_Positions" xml:space="preserve">
+    <value>Позиции</value>
+  </data>
+  <data name="Main_CameraMode" xml:space="preserve">
+    <value>Режим камеры</value>
+  </data>
+  <data name="Main_CameraStatus" xml:space="preserve">
+    <value>Режим камеры · Стрелки / Num + −</value>
+  </data>
+  <data name="Main_DemoStatus" xml:space="preserve">
+    <value>Демо · Камера не подключена</value>
+  </data>
+  <data name="Main_Requested" xml:space="preserve">
+    <value>Последний вызов: {0}</value>
+  </data>
+  <data name="Error_Timeout" xml:space="preserve">
+    <value>Камера не ответила вовремя. Проверьте IP-адрес и сеть.</value>
+  </data>
+  <data name="Error_Http" xml:space="preserve">
+    <value>Команда отклонена (HTTP {0}). Проверьте IP-адрес и настройки камеры.</value>
+  </data>
+  <data name="Error_Connection" xml:space="preserve">
+    <value>Не удалось подключиться к камере. Проверьте IP-адрес, сеть и питание.</value>
+  </data>
+  <data name="Error_CloseStop" xml:space="preserve">
+    <value>Остановка при закрытии не подтверждена</value>
+  </data>
+  <data name="Error_Move" xml:space="preserve">
+    <value>Перемещение камеры</value>
+  </data>
+  <data name="Error_Zoom" xml:space="preserve">
+    <value>Зум камеры</value>
+  </data>
+  <data name="Error_MovementStop" xml:space="preserve">
+    <value>Остановка перемещения не подтверждена</value>
+  </data>
+  <data name="Error_ZoomStop" xml:space="preserve">
+    <value>Остановка зума не подтверждена</value>
+  </data>
+  <data name="Error_AllStops" xml:space="preserve">
+    <value>Полная остановка камеры не подтверждена</value>
+  </data>
+  <data name="Error_ExitPosition" xml:space="preserve">
+    <value>Позиция при выходе</value>
+  </data>
+  <data name="Help_Text" xml:space="preserve">
+    <value>Требования
+ПК с Windows и PTZ-камера с совместимым интерфейсом HTTP-CGI в доступной сети. Пакет MSIX включает .NET; для других сборок требуется .NET 10 Desktop Runtime.
+
+Независимо от производителя и модели важны поддерживаемые команды: перемещение, зум, остановка и пресеты через /cgi-bin/ptzctrl.cgi?ptzcmd&amp;… . Требуются IPv4 и HTTP на порту 80 без аутентификации. Не все интерфейсы HTTP-CGI используют этот набор команд.
+
+Настройка камеры
+В разделе «Камера» найдите и выберите камеру с включённым ONVIF или введите её IPv4-адрес вручную. Сохраните изменения.
+
+Перемещение и пресеты
+Удерживайте кнопки со стрелками и кнопки зума, отпустите для остановки. Клавиатура: стрелки, плюс/минус на цифровой клавиатуре и 1–6 или 9 для вызова пресетов.
+
+Каждая кнопка вызывает назначенный ей номер пресета камеры. Горячие клавиши остаются привязанными к кнопкам. Приложение не создаёт позиции камеры автоматически. Настройте нужную позицию перед её первым вызовом.
+
+В разделе «Кнопки и пресеты» выберите названия и номера пресетов камеры, затем нажмите «Сохранить назначение». Номера: 0–89 или 100–254, если камера их поддерживает. Нескольким пользователям следует согласовать диапазоны номеров. Повторяющиеся номера в одной учётной записи Windows запрещены.
+
+Наведите камеру и нажмите «Сохранить позицию». После подтверждения назначенный пресет камеры будет перезаписан. Проверьте кнопкой «Вызвать позицию». Названия и назначения хранятся локально для каждой учётной записи Windows; позиции хранятся в камере.
+
+Автопозиции
+В разделе «Настройки &gt; Автопозиции» выберите позицию при запуске или выходе и нажмите «Сохранить автопозиции». Без выбора камера не будет перемещаться автоматически. При выходе позиция вызывается только после подтверждения остановки. Ответ HTTP не подтверждает, что камера достигла нужной позиции.
+
+Демо-режим
+Попробуйте приложение без камеры в разделе «Демо-режим». Слева — сцена и кадр камеры, справа — имитация изображения камеры без прямой трансляции. Сетевые команды не отправляются. Названия, назначения, позиции и автопозиции демо действуют только в текущем сеансе; настройки камеры сохраняются.
+
+Язык
+В разделе «Язык / Language» выберите язык Windows, Deutsch, English, Español, Italiano или Русский и сохраните выбор. Язык будет применён при следующем запуске приложения. Если язык Windows не поддерживается, используется английский.
+
+Проблемы подключения
+Проверьте IP-адрес, сеть и питание. Ошибки HTTP могут указывать на несовместимый интерфейс камеры.
+
+При переключении окон или открытии настроек приложение пытается остановить камеру. Если остановка не подтверждена, камера может продолжать движение. Проверьте камеру и при необходимости используйте её собственные средства управления.</value>
+  </data>
+  <data name="Main_RestoreFull" xml:space="preserve">
+    <value>Восстановить полный вид</value>
+  </data>
+  <data name="Camera_Discovery_Find" xml:space="preserve">
+    <value>Найти камеру в сети</value>
+  </data>
+  <data name="Camera_Discovery_FindAgain" xml:space="preserve">
+    <value>Повторить поиск</value>
+  </data>
+  <data name="Camera_Discovery_Searching" xml:space="preserve">
+    <value>Поиск камер…</value>
+  </data>
+  <data name="Camera_Discovery_NoResults" xml:space="preserve">
+    <value>Камеры не найдены. Проверьте, что камера в локальной сети и ONVIF включён.</value>
+  </data>
+  <data name="Camera_Discovery_Manual" xml:space="preserve">
+    <value>Ввести IP-адрес</value>
+  </data>
+  <data name="Camera_Discovery_Automatic" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="Camera_Setup_Title" xml:space="preserve">
+    <value>Настройка камеры</value>
+  </data>
+  <data name="Camera_Setup_Manual" xml:space="preserve">
+    <value>Вручную</value>
+  </data>
+  <data name="Camera_Setup_Configured" xml:space="preserve">
+    <value>Настроенная камера</value>
+  </data>
+  <data name="Camera_Setup_Mode" xml:space="preserve">
+    <value>Способ настройки</value>
+  </data>
+  <data name="Camera_Setup_FixedIp" xml:space="preserve">
+    <value>Вручную (фиксированный IP-адрес)</value>
+  </data>
+  <data name="Camera_Setup_Change" xml:space="preserve">
+    <value>Сменить камеру</value>
+  </data>
+  <data name="Camera_Unreachable" xml:space="preserve">
+    <value>Камера недоступна</value>
+  </data>
+  <data name="Camera_Discovery_Resolving" xml:space="preserve">
+    <value>Поиск выбранной камеры…</value>
+  </data>
+  <data name="Camera_Discovery_Results" xml:space="preserve">
+    <value>Найденные камеры</value>
+  </data>
+</root>

@@ -23,7 +23,7 @@ CamControl no muestra vídeo en directo.
 
 Tus ajustes se guardan localmente. Sin cuentas de usuario, publicidad ni telemetría.
 
-La interfaz está disponible en alemán, inglés y español. La aplicación utiliza el
+La interfaz está disponible en alemán, inglés, español, italiano y ruso. La aplicación utiliza el
 idioma de Windows; puedes elegir otro idioma en los ajustes.
 
 ## Notas para la publicación

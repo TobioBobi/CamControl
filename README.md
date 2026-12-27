@@ -69,30 +69,31 @@ Draft Store descriptions are available in [German](docs/store-listing.md),
 Settings > Info & Datenschutz shows the build version, publisher TobioBobi,
 project/support link and privacy information. The app embeds the same
 privacy text maintained in this repository in [German](docs/privacy.md),
-[English](docs/privacy.en.md) and [Spanish](docs/privacy.es.md). The GitHub link
+[English](docs/privacy.en.md), [Spanish](docs/privacy.es.md), [Italian](docs/privacy.it.md) and [Russian](docs/privacy.ru.md). The GitHub link
 opens the browser only when clicked. A public privacy URL for the Store listing
 will be configured when preparing the Store submission.
 
 ## Languages
 
-CamControl supports German, English and Spanish, including first-run setup, settings,
+CamControl supports German, English, Spanish, Italian and Russian, including first-run setup, settings,
 help, privacy information, demo labels and accessible control names. The default
-follows the Windows display language: German and Spanish regional variants use
+follows the Windows display language: German, Spanish, Italian and Russian regional variants use
 their respective translations; other languages use English.
-**Settings > Language / Sprache** offers the Windows setting, Deutsch, English
-and Español. Save the choice and close/reopen the app to apply it.
+**Settings > Language / Sprache** offers the Windows setting, Deutsch, English,
+Español, Italiano and Русский. Save the choice and close/reopen the app to apply it.
 The preference is stored in `%LOCALAPPDATA%/CamControl/language.json` separately
 from camera settings. Changing languages preserves custom preset names and does
 not change regional number/date formats or the camera protocol.
 
 Translations use `CamControl/Resources/Strings.resx` (complete English fallback)
-with `Strings.de.resx` and `Strings.es.resx`. Both C# and XAML use the shared `Texts` accessors. See
+with `Strings.de.resx`, `Strings.es.resx`, `Strings.it.resx` and `Strings.ru.resx`. Both C# and XAML use the shared `Texts` accessors. See
 [localization.md](docs/localization.md) for adding a language and validation.
 
 ## Development
 
-Requires Windows and the .NET 10 SDK. For Visual Studio development, use
-Visual Studio 2026 with the .NET desktop development workload.
+Developing CamControl from source requires the .NET 10 SDK. Use Windows to run
+the WPF app and its UI checks. For Visual Studio development, use Visual Studio
+2026 with the .NET desktop development workload.
 `global.json` selects a stable .NET 10 SDK and allows newer .NET 10 feature bands.
 
 ```powershell
@@ -107,9 +108,8 @@ previews into `artifacts/ui-preview`. See [the settings and service tests](Tests
 and [the UI tests](Tests/CameraUiCheck/README.md) for coverage.
 
 Changes follow `feature/*` or `fix/*` → `develop` → `master`. Start work from
-`develop` and target feature/fix pull requests at `develop`. Create a new pull request
-(including drafts) only after the user explicitly approves it; branches, commits
-and pushes can be prepared independently. Prepare the shared
+`develop` and target feature/fix pull requests at `develop`. Follow the linked
+branch workflow for review and pull request creation. Prepare the shared
 release version, manifest, changelog and release notes in those branches. Features
 in the same release use the same target version. CI checks release preparation
 before merging; merging the tested batch into `master` is the only publication
@@ -121,16 +121,31 @@ be started manually. It also builds an unsigned self-contained x64 MSIX test
 package and uploads it as an artifact. See [MSIX build and installation](docs/msix.md)
 for local test signing and preparation of a Store package.
 
-For local camera simulation, run CamDummy and start CamControl in Debug mode
-in another terminal:
+For local camera simulation, run CamDummy and start CamControl with
+`--camdummy` in another terminal:
 
 ```powershell
 dotnet run --project CamDummy/CamDummy.csproj
-dotnet run --project CamControl/CamControl.csproj -c Debug
+dotnet run --project CamControl/CamControl.csproj -- --camdummy
 ```
 
-Debug builds send commands to `http://localhost:8080/`. Release builds use the
-configured camera IP and can move a real camera when started or closed.
+CamControl connects directly to CamDummy on `http://localhost:8080/` and keeps
+the test settings in `%LOCALAPPDATA%\CamControl\CamDummy`. Choose the start and
+end presets in CamControl's automatic positions settings. Keep CamDummy open
+when opening and closing CamControl to see the presets recalled in the panorama.
+The flag works in Debug and Release. A plain Debug start also opens CamDummy
+mode. A plain Release start uses the normal camera configuration and can move
+the configured camera on startup or shutdown.
+
+### Codex Cloud
+
+Start from the current `origin/develop` checkout and follow
+[`AGENTS.md`](AGENTS.md). The release checks in the
+[branch workflow](docs/branch-workflow.md) use Python and Git. The settings
+and service check targets standard .NET 10 and needs UDP loopback for its ONVIF
+test. Use the existing GitHub Actions Windows workflow for the solution build,
+WPF checks and MSIX packaging. Interactive WPF checks and real-camera testing
+use a Windows machine, with access to the camera network for hardware checks.
 
 ## Running a build
 

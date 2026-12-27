@@ -33,9 +33,15 @@ Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo("d
 Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo("en-GB")).Name == "en", "English region did not resolve to English");
 foreach (string region in new[] { "es-ES", "es-MX", "es-AR" })
     Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo(region)).Name == "es", "Spanish region did not resolve to Spanish: " + region);
+foreach (string region in new[] { "it-IT", "it-CH" })
+    Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo(region)).Name == "it", "Italian region did not resolve to Italian: " + region);
+foreach (string region in new[] { "ru-RU", "ru-KZ", "ru-BY" })
+    Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo(region)).Name == "ru", "Russian region did not resolve to Russian: " + region);
 Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo("fr-FR")).Name == "en", "Unsupported system language did not fall back to English");
 Check(LanguageSettings.Resolve(AppLanguage.German, CultureInfo.GetCultureInfo("en-US")).Name == "de" && LanguageSettings.Resolve(AppLanguage.English, CultureInfo.GetCultureInfo("de-DE")).Name == "en", "Explicit language did not override Windows");
 Check(LanguageSettings.Resolve(AppLanguage.Spanish, CultureInfo.GetCultureInfo("de-DE")).Name == "es", "Explicit Spanish did not override Windows");
+Check(LanguageSettings.Resolve(AppLanguage.Italian, CultureInfo.GetCultureInfo("de-DE")).Name == "it", "Explicit Italian did not override Windows");
+Check(LanguageSettings.Resolve(AppLanguage.Russian, CultureInfo.GetCultureInfo("de-DE")).Name == "ru", "Explicit Russian did not override Windows");
 var regionalCulture = CultureInfo.CurrentCulture;
 var oldDefaultUi = CultureInfo.DefaultThreadCurrentUICulture;
 LanguageSettings.Save(AppLanguage.English, languagePath);
@@ -44,7 +50,7 @@ Check(Texts.Common_Cancel == "Cancel" && (await Task.Run(() => Texts.Settings_Ti
 Check(CultureInfo.CurrentCulture.Equals(regionalCulture), "UI language changed regional formats");
 var english = Texts.Manager.GetResourceSet(CultureInfo.InvariantCulture, true, false)!;
 var englishKeys = english.Cast<System.Collections.DictionaryEntry>().Select(e => (string)e.Key).ToHashSet();
-foreach (string language in new[] { "de", "es" })
+foreach (string language in new[] { "de", "es", "it", "ru" })
 {
     var localized = Texts.Manager.GetResourceSet(CultureInfo.GetCultureInfo(language), true, false)!;
     Check(localized != null, "Satellite resources missing: " + language);
@@ -72,6 +78,20 @@ Check(CultureInfo.CurrentCulture.Equals(regionalCulture), "Spanish UI changed re
 Check(AppInformation.PrivacyText.StartsWith("Privacidad de CamControl") && CameraHelp.Text.Contains("Requisitos") && CameraHelp.Text.Contains("0–89"), "Spanish help/privacy missing");
 foreach (string region in new[] { "es-ES", "es-MX", "es-AR" })
     Check(Texts.Manager.GetString("Common_Cancel", CultureInfo.GetCultureInfo(region)) == "Cancelar", "Spanish regional resource fallback failed: " + region);
+LanguageSettings.Save(AppLanguage.Italian, languagePath);
+LanguageSettings.Initialize(languagePath);
+Check(Texts.Common_Cancel == "Annulla" && (await Task.Run(() => Texts.Settings_Title)) == "Impostazioni", "Saved Italian did not apply on startup and background tasks");
+Check(CultureInfo.CurrentCulture.Equals(regionalCulture), "Italian UI changed regional formats");
+Check(AppInformation.PrivacyText.StartsWith("Privacy di CamControl") && CameraHelp.Text.Contains("Requisiti") && CameraHelp.Text.Contains("0–89"), "Italian help/privacy missing");
+foreach (string region in new[] { "it-IT", "it-CH" })
+    Check(Texts.Manager.GetString("Common_Cancel", CultureInfo.GetCultureInfo(region)) == "Annulla", "Italian regional resource fallback failed: " + region);
+LanguageSettings.Save(AppLanguage.Russian, languagePath);
+LanguageSettings.Initialize(languagePath);
+Check(Texts.Common_Cancel == "Отмена" && (await Task.Run(() => Texts.Settings_Title)) == "Настройки", "Saved Russian did not apply on startup and background tasks");
+Check(CultureInfo.CurrentCulture.Equals(regionalCulture), "Russian UI changed regional formats");
+Check(AppInformation.PrivacyText.StartsWith("Конфиденциальность CamControl") && CameraHelp.Text.Contains("Требования") && CameraHelp.Text.Contains("0–89"), "Russian help/privacy missing");
+foreach (string region in new[] { "ru-RU", "ru-KZ", "ru-BY" })
+    Check(Texts.Manager.GetString("Common_Cancel", CultureInfo.GetCultureInfo(region)) == "Отмена", "Russian regional resource fallback failed: " + region);
 CultureInfo.DefaultThreadCurrentUICulture = oldDefaultUi;
 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
 Check(AppInformation.PrivacyText.StartsWith("Datenschutz für CamControl") && CameraHelp.Text.Contains("Voraussetzungen"), "German help/privacy missing");
@@ -248,6 +268,26 @@ Check(AutomaticPositions.Load(automaticPath).StartPreset == null && AutomaticPos
 try { AutomaticPositions.Save(new() { ExitPreset = 8 }, automaticPath); throw new Exception("Invalid automatic preset saved"); }
 catch (ArgumentException) { checks++; }
 File.Delete(automaticPath);
+File.Delete(namesPath);
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ru-RU");
+Check(PresetSettings.Load(namesPath)[1] == "Пресет 1", "Fresh preset name did not use Russian");
+File.WriteAllText(namesPath, "{\"1\":\"Preset 1\",\"2\":\"Custom name\"}");
+var russianNames = PresetSettings.Load(namesPath);
+Check(russianNames[1] == "Preset 1" && russianNames[2] == "Custom name" && russianNames[3] == "Пресет 3",
+    "Russian changed stored names or failed to localize missing names");
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
+File.Delete(namesPath);
+var newNames = PresetSettings.Load(namesPath, out var storedNameButtons);
+newNames[1] = "Bühne";
+PresetSettings.SaveConfiguration(newNames, PresetSettings.DefaultNumbers(), namesPath, storedNameButtons);
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ru-RU");
+var switchedNames = PresetSettings.Load(namesPath, out storedNameButtons);
+Check(switchedNames[1] == "Bühne" && switchedNames[2] == "Пресет 2", "Saving one mapping froze untouched default names in the previous language");
+File.WriteAllText(namesPath, "broken");
+PresetSettings.SaveConfiguration(switchedNames, PresetSettings.DefaultNumbers(), namesPath, storedNameButtons);
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
+Check(PresetSettings.Load(namesPath)[2] == "Preset 2", "Saving an unchanged default name froze its language");
+Check(PresetSettings.Load(namesPath)[1] == "Bühne", "Saving a mapping after external file damage lost a stored name");
 File.Delete(namesPath);
 var names = PresetSettings.Load(namesPath);
 Check(names.Count == 7 && names[1] == "Preset 1", "Missing button settings lost defaults");
@@ -515,7 +555,42 @@ using (var cancellation = new CancellationTokenSource())
 pendingZoom.SetResult(new HttpResponseMessage(HttpStatusCode.OK));
 await zoomIn;
 
-Console.WriteLine($"Passed {checks} checks: settings, camera commands, HTTP errors, timeouts, response disposal and recovery.");
+var camDummyTestFolder = Directory.CreateTempSubdirectory("CamDummyPresets-");
+try
+{
+    string presetsPath = Path.Combine(camDummyTestFolder.FullName, "presets.json");
+    var virtualCamera = new CamDummy.VirtualCamera(presetsPath);
+    var initialView = virtualCamera.GetView();
+    HashSet<CamDummy.CameraView> defaultViews = [];
+    foreach (int number in PresetSettings.DefaultNumbers().Values)
+    {
+        Check(virtualCamera.Apply($"?ptzcmd&poscall&{number}"), $"CamDummy could not recall default preset {number}");
+        Check(defaultViews.Add(virtualCamera.GetView()), $"CamDummy default preset {number} should have a distinct view");
+    }
+
+    Check(virtualCamera.Apply("?ptzcmd&poscall&6"), "CamDummy could not set a starting view for saving");
+    var savedView = virtualCamera.GetView();
+    Check(virtualCamera.Apply("?ptzcmd&posset&1"), "CamDummy could not overwrite a default preset");
+    Check(virtualCamera.Apply("?ptzcmd&posset&254"), "CamDummy could not save an additional preset");
+    Check(virtualCamera.Apply("?ptzcmd&poscall&4") && virtualCamera.GetView() != savedView,
+        "CamDummy did not move away from the saved view");
+    Check(!virtualCamera.Apply("?ptzcmd&poscall&7") && virtualCamera.GetView() == initialView,
+        "Calling an unassigned CamDummy preset should fail without changing the view");
+    Check(!virtualCamera.Apply("?ptzcmd&posset&90"), "CamDummy accepted a reserved preset number");
+    Check(virtualCamera.Apply("?ptzcmd&poscall&1") && virtualCamera.GetView() == savedView,
+        "CamDummy did not restore the overwritten preset's pan, tilt and zoom");
+
+    var restartedCamera = new CamDummy.VirtualCamera(presetsPath);
+    Check(restartedCamera.GetView() == initialView, "CamDummy should start from a fixed view");
+    foreach (int number in new[] { 1, 254 })
+    {
+        Check(restartedCamera.Apply($"?ptzcmd&poscall&{number}") && restartedCamera.GetView() == savedView,
+            $"CamDummy did not restore saved preset {number} after restart");
+    }
+}
+finally { camDummyTestFolder.Delete(recursive: true); }
+
+Console.WriteLine($"Passed {checks} checks: settings, camera commands, CamDummy presets, HTTP errors, timeouts, response disposal and recovery.");
 
 sealed class RecordingHandler : HttpMessageHandler
 {

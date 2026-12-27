@@ -6,7 +6,7 @@ namespace CamControl;
 
 internal static class Theme
 {
-    internal static Appearance Preference { get; private set; } = AppearanceSettings.Load();
+    internal static Appearance Preference { get; private set; } = Appearance.Dark;
     private static bool isDark;
     internal static void SetPreference(Appearance preference, string? path = null)
     {
@@ -14,8 +14,9 @@ internal static class Theme
         Preference = preference;
         Apply();
     }
-    public static void Initialize()
+    public static void Initialize(string? path = null)
     {
+        Preference = AppearanceSettings.Load(path);
         Apply();
         SystemEvents.UserPreferenceChanged += PreferenceChanged;
         SystemParameters.StaticPropertyChanged += ParametersChanged;

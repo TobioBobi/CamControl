@@ -52,18 +52,23 @@ namespace CamControl
                         if (parts.Length != 3 || !int.TryParse(parts[2], out int preset) || !PresetSettings.IsValidNumber(preset)) return false;
                         var target = preset switch
                         {
-                            1 => (.25f, .45f, 2.5f, "Preset 1"),
-                            2 => (.35f, .45f, 1.8f, "Preset 2"),
-                            3 => (.65f, .65f, 2f, "Preset 3"),
-                            4 => (.5f, .5f, 1f, "Preset 4"),
-                            5 => (.5f, .4f, 1.3f, "Preset 5"),
-                            6 => (.72f, .5f, 2.5f, "Preset 6"),
-                            9 => (.5f, .85f, 2f, "Preset 9"),
-                            _ => (0f, 0f, 0f, "")
+                            1 => (.25f, .45f, 2.5f),
+                            2 => (.35f, .45f, 1.8f),
+                            3 => (.65f, .65f, 2f),
+                            4 => (.5f, .5f, 1f),
+                            5 => (.5f, .4f, 1.3f),
+                            6 => (.72f, .5f, 2.5f),
+                            9 => (.5f, .85f, 2f),
+                            _ => (0f, 0f, 0f)
                         };
-                        if (savedPresets.TryGetValue(preset, out var saved)) target = saved;
-                        if (target.Item3 == 0) return false;
-                        (x, y, zoom, lastAction) = target;
+                        if (savedPresets.TryGetValue(preset, out var saved))
+                            (x, y, zoom, lastAction) = saved;
+                        else
+                        {
+                            if (target.Item3 == 0) return false;
+                            (x, y, zoom) = target;
+                            lastAction = PresetSettings.DefaultName(preset);
+                        }
                         horizontal = vertical = zoomDirection = 0;
                         break;
                     case "up": horizontal = 0; vertical = -1; lastAction = Texts.Movement_Up; break;

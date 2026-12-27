@@ -1,5 +1,19 @@
 # Änderungen
 
+## 1.5.1 – in Vorbereitung
+
+- Entwicklungsanleitung für Codex Cloud und Windows-Prüfungen vor dem Pull
+  Request ergänzt.
+- CamDummy zeigt für lokale PTZ-Tests ein steuerbares
+  360°-Innenraumpanorama.
+- CamDummy bietet Standardpresets und speichert eigene Blickrichtungen samt
+  Zoom über einen Neustart hinweg.
+- `--camdummy` startet CamControl mit direkter Verbindung zu CamDummy und
+  einer eigenen Konfiguration für Tastenzuordnungen und automatische Positionen.
+- Italienische und russische Oberfläche einschließlich Einrichtung, Einstellungen, Hilfe und Datenschutz.
+
+Hinweise zur Vorbereitung: [Release 1.5.1](docs/release-1.5.1.md).
+
 ## 1.5.0 – vorbereitet am 22. November 2026
 
 - Kameras per ONVIF im lokalen Netzwerk finden und auswählen.

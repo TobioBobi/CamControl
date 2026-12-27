@@ -7,7 +7,7 @@ dotnet run --project Tests/SettingsCheck/SettingsCheck.csproj -c Release
 Uses .NET 10 without a UI framework. Source links exercise the production
 settings, HTTP service, error runner and demo simulation. Fake handlers and
 temporary files in the build directory prevent real camera commands or changes
-to user configuration. Use Release because Debug intentionally selects CamDummy.
+to user configuration. The command above matches the Release check in CI.
 
 Covers IPv4 validation and normalization; settings persistence, fallback and
 migration; configurable preset names/numbers; automatic-position defaults and
@@ -24,6 +24,6 @@ replays failed commands.
 
 Localization checks cover language persistence and invalid settings, Windows
 language variants and English fallback, explicit overrides, startup/background
-thread UI culture, preserved regional formats, exact German/English/Spanish resource
+thread UI culture, preserved regional formats, exact German/English/Spanish/Italian/Russian resource
 key parity and valid format placeholders, and localized help/privacy documents.
-Spanish detection and resource fallback cover Spain, Mexico and Argentina.
+Spanish detection and resource fallback cover Spain, Mexico and Argentina. Italian detection and resource fallback cover Italy and Switzerland. Russian detection and fallback cover Russia, Kazakhstan and Belarus.
