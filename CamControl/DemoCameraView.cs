@@ -34,7 +34,14 @@ internal sealed class DemoCameraView : FrameworkElement
         Scene(dc, new Rect(preview.X - f.X * w / f.Width, preview.Y - f.Y * h / f.Height, w / f.Width, h / f.Height)); dc.Pop();
         dc.DrawRectangle(null, new((Brush)FindResource("LineBrush"), 1), preview); Label(dc, Texts.Format(Texts.Demo_Status, state.Action), new(0, ActualHeight - 19));
     }
-    private void Label(DrawingContext dc, string text, Point point) => dc.DrawText(new FormattedText(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Segoe UI"), 11, (Brush)FindResource("InkBrush"), VisualTreeHelper.GetDpi(this).PixelsPerDip), point);
+    private void Label(DrawingContext dc, string text, Point point, double maxWidth = double.PositiveInfinity)
+    {
+        var label = new FormattedText(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, new Typeface("Segoe UI"), 11,
+            (Brush)FindResource("InkBrush"), VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        if (maxWidth <= 0) return;
+        if (label.Width > maxWidth) label.SetFontSize(11 * maxWidth / label.Width);
+        dc.DrawText(label, point);
+    }
     private void Scene(DrawingContext dc, Rect bounds)
     {
         dc.DrawRectangle((Brush)FindResource("SurfaceBrush"), null, bounds);
@@ -44,7 +51,7 @@ internal sealed class DemoCameraView : FrameworkElement
         {
             var rect = new Rect(bounds.X + x * bounds.Width, bounds.Y + y * bounds.Height, w * bounds.Width, h * bounds.Height);
             dc.DrawRectangle((Brush)FindResource("SelectionBrush"), pen, rect);
-            dc.PushClip(new RectangleGeometry(rect)); Label(dc, text, new(rect.X + 3, rect.Y + 3)); dc.Pop();
+            dc.PushClip(new RectangleGeometry(rect)); Label(dc, text, new(rect.X + 3, rect.Y + 3), rect.Width - 6); dc.Pop();
         }
     }
 }

@@ -8,14 +8,28 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System.Globalization;
+using System.Diagnostics;
 
 internal static partial class Program
 {
     private static int checks;
     private static void Check(bool value, string message) { if (!value) throw new Exception(message); checks++; }
     [STAThread]
-    private static int Main()
+    private static int Main(string[] args)
     {
+        if (args.Length == 0) return RunLanguageChecks();
+
+        if (args is ["--language", var language])
+        {
+            CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo(language);
+            CultureInfo.CurrentUICulture = CultureInfo.DefaultThreadCurrentUICulture;
+        }
+        else if (args is not ["--placement-only"])
+        {
+            Console.Error.WriteLine("Expected --language <culture> or --placement-only.");
+            return 1;
+        }
+
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/CamControl;component/Theme.xaml") });
         int exit = 0;
@@ -25,20 +39,16 @@ internal static partial class Program
             {
                 WindowPlacementFileChecks();
                 await WindowPlacementWindowChecks();
-                if (Environment.GetCommandLineArgs().Contains("--placement-only"))
+                if (args is ["--placement-only"])
                 {
                     Console.WriteLine($"Passed {checks} window placement checks.");
                     return;
                 }
                 ThemeChecks(); await ControllerChecks();
                 await CameraDiscoveryChecks();
-                foreach (string language in new[] { "de-DE", "en-US", "es-ES" })
-                {
-                    CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-                    await ResponsiveChecks();
-                    await WindowChecks();
-                }
-                Console.WriteLine($"Passed {checks} WPF/controller checks (German, English and Spanish).");
+                await ResponsiveChecks();
+                await WindowChecks();
+                Console.WriteLine($"Passed {checks} WPF/controller checks ({CultureInfo.CurrentUICulture.Name}).");
             }
             catch (Exception e) { Console.Error.WriteLine(e); exit = 1; }
             finally { app.Shutdown(); }
@@ -46,6 +56,24 @@ internal static partial class Program
         app.Run();
         return exit;
     }
+    // WPF can reuse dispatcher execution contexts during rendering. Each language
+    // starts in a fresh process, with the UI culture set before creating Application.
+    private static int RunLanguageChecks()
+    {
+        foreach (string language in new[] { "de-DE", "en-US", "es-ES", "it-IT" })
+        {
+            var start = new ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false };
+            if (string.Equals(System.IO.Path.GetFileNameWithoutExtension(start.FileName), "dotnet", StringComparison.OrdinalIgnoreCase))
+                start.ArgumentList.Add(typeof(Program).Assembly.Location);
+            start.ArgumentList.Add("--language");
+            start.ArgumentList.Add(language);
+            using var child = Process.Start(start)!;
+            child.WaitForExit();
+            if (child.ExitCode != 0) return child.ExitCode;
+        }
+        return 0;
+    }
+
     private static void ThemeChecks()
     {
         string[] keys = ["Canvas", "Surface", "Ink", "Muted", "Line", "Accent", "Hover", "Pressed", "Selection", "Error", "Success"];
@@ -251,6 +279,9 @@ internal static partial class Program
         CheckControlAlignment();
         Check(scroll.ExtentHeight > 0 && window.SettingsButton.IsVisible && window.Status.IsVisible, "Large text hid settings/status");
         Screenshot(window, System.IO.Path.Combine(output, "main-large-text.png"));
+        Check(Descendants(window.ManualControls).OfType<Button>().Single(b => b.Name == "ZoomOut").Content is TextBlock zoomOut && zoomOut.Text == Texts.Zoom_OutButton &&
+            Descendants(window.ManualControls).OfType<Button>().Single(b => b.Name == "ZoomIn").Content is TextBlock zoomIn && zoomIn.Text == Texts.Zoom_InButton,
+            "Zoom labels did not use the selected UI language after resizing");
         Check(Descendants(window.ManualControls).OfType<Button>().Where(b => b.Name.StartsWith("Zoom")).All(b => b.ActualHeight >= 58), "Large text shrank zoom controls");
         window.FontSize = 14; window.Width = 636; window.Height = 468; await Layout();
         Screenshot(window, System.IO.Path.Combine(output, "main-long-name.png"));
@@ -285,13 +316,14 @@ internal static partial class Program
         string languagePath = System.IO.Path.Combine(output, "language-test.json"); System.IO.File.Delete(languagePath);
         var languageDialog = new CameraSettingsDialog(session.Service.CameraIp, session, languagePath: languagePath);
         ShowOffscreen(languageDialog); languageDialog.Navigation.SelectedIndex = 7; await Layout();
-        Check(languageDialog.LanguageChoice.Items.Count == 4 && languageDialog.LanguageChoice.SelectedIndex == 0 && !languageDialog.SaveLanguage.IsEnabled, "Language selection/default save state missing");
+        Check(languageDialog.LanguageChoice.Items.Count == 5 && languageDialog.LanguageChoice.SelectedIndex == 0 && !languageDialog.SaveLanguage.IsEnabled, "Language selection/default save state missing");
         Check(languageDialog.LanguageChoice.Items[3].ToString() == "Español", "Spanish choice is not discoverable by its native name");
+        Check(languageDialog.LanguageChoice.Items[4].ToString() == "Italiano", "Italian choice is not discoverable by its native name");
         var uiCulture = CultureInfo.CurrentUICulture;
         var names = session.Names.ToDictionary(p => p.Key, p => p.Value);
-        // Exercise all explicit preferences, including saving Spanish from English.
-        int nextLanguageIndex = uiCulture.TwoLetterISOLanguageName switch { "de" => 2, "en" => 3, _ => 1 };
-        var nextLanguage = nextLanguageIndex switch { 2 => AppLanguage.English, 3 => AppLanguage.Spanish, _ => AppLanguage.German };
+        // Exercise all explicit preferences, including saving Italian from Spanish.
+        int nextLanguageIndex = uiCulture.TwoLetterISOLanguageName switch { "de" => 2, "en" => 3, "es" => 4, _ => 1 };
+        var nextLanguage = nextLanguageIndex switch { 2 => AppLanguage.English, 3 => AppLanguage.Spanish, 4 => AppLanguage.Italian, _ => AppLanguage.German };
         languageDialog.LanguageChoice.SelectedIndex = nextLanguageIndex;
         Check(languageDialog.SaveLanguage.IsEnabled && !System.IO.File.Exists(languagePath), "Language applied before saving");
         languageDialog.SaveLanguage.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); await Layout();
@@ -313,6 +345,7 @@ internal static partial class Program
         {
             "de" => (Settings: "Einstellungen", Privacy: "Datenschutz für CamControl"),
             "es" => (Settings: "Ajustes", Privacy: "Privacidad de CamControl"),
+            "it" => (Settings: "Impostazioni", Privacy: "Privacy di CamControl"),
             _ => (Settings: "Settings", Privacy: "Privacy for CamControl")
         };
         Check(window.SettingsButton.Content as string == "⚙ " + expected.Settings, "XAML did not use the selected language");
@@ -320,6 +353,13 @@ internal static partial class Program
         Check(AppInformation.PrivacyText.StartsWith(expected.Privacy), "Privacy text used the wrong language");
         Check(string.Equals(window.Language.IetfLanguageTag, uiCulture.IetfLanguageTag, StringComparison.OrdinalIgnoreCase), "WPF language did not follow UI culture");
         var editorPreview = new PresetEditorDialog(session, 1); ShowOffscreen(editorPreview); await Layout(); Screenshot(editorPreview, System.IO.Path.Combine(output, "preset-editor.png"));
+        var confirmation = new ConfirmationDialog(editorPreview, Texts.Format(Texts.Preset_Confirm, 1, "Preset 1"));
+        confirmation.ContentRendered += (_, _) =>
+        {
+            Screenshot(confirmation, System.IO.Path.Combine(output, "preset-confirmation.png"));
+            Descendants(confirmation).OfType<Button>().Single(b => b.IsCancel).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        };
+        Check(confirmation.ShowDialog() == false, "Preset overwrite confirmation did not cancel");
         await editorPreview.Controller.SetActiveAsync(true); await editorPreview.Controller.StartDirectionAsync(Direction.Left);
         typeof(Window).GetMethod("OnDeactivated", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(editorPreview, [EventArgs.Empty]); await Layout();
         Check(!session.Demo.State.Moving && !editorPreview.Controller.ControlsEnabled, "Editor deactivation wiring did not stop input"); editorPreview.Close(); await Layout();
@@ -345,7 +385,12 @@ internal static partial class Program
         var startupWindow = new MainWindow(startupSession); ShowOffscreen(startupWindow); await Layout();
         Check(startupSession.Demo.State.Action == Texts.Format(Texts.Demo_CustomPreset, 50), "Startup ignored custom preset mapping");
         startupWindow.Close(); await Layout(); Check(startupSession.Demo.State.Action == "Preset 9", "Exit preset not applied by window lifecycle");
-        var welcome = new StartupChoiceDialog(); welcome.ContentRendered += (_, _) => Descendants(welcome).OfType<Button>().Single(b => (b.Content as TextBlock)?.Text == Texts.Welcome_Demo).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var welcome = new StartupChoiceDialog();
+        welcome.ContentRendered += (_, _) =>
+        {
+            Screenshot(welcome, System.IO.Path.Combine(output, "welcome.png"));
+            Descendants(welcome).OfType<Button>().Single(b => (b.Content as TextBlock)?.Text == Texts.Welcome_Demo).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        };
         Check(welcome.ShowDialog() == true && welcome.UseDemo, "First-run demo choice failed");
     }
     private static void ShowOffscreen(Window window) { window.ShowInTaskbar = false; window.ShowActivated = false; window.WindowStartupLocation = WindowStartupLocation.Manual; window.Left = -10000; window.Top = -10000; window.Show(); }

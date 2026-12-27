@@ -103,7 +103,7 @@ internal sealed class ConfirmationDialog : AppWindow
         Owner = owner; Title = Texts.Preset_Save; Width = 430; SizeToContent = SizeToContent.Height; ResizeMode = ResizeMode.NoResize; ShowInTaskbar = false;
         var no = Ui.Button(Texts.Common_Cancel, () => DialogResult = false); no.IsCancel = true;
         var yes = Ui.Button(Texts.Preset_Overwrite, () => DialogResult = true);
-        var panel = Ui.Stack(Ui.Heading(Texts.Preset_OverwriteTitle), Ui.Text(message), yes, no); panel.Margin = new(20); Content = panel;
+        var panel = Ui.Stack(Ui.Heading(Texts.Preset_OverwriteTitle), Ui.Text(message), yes, no); panel.Margin = new(20); Content = Ui.Scroll(panel);
         Loaded += (_, _) => no.Focus();
     }
 }

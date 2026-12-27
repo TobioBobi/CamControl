@@ -126,6 +126,7 @@ internal sealed class CameraSettingsDialog : AppWindow
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.German, "Deutsch"));
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.English, "English"));
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.Spanish, "Español"));
+        LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.Italian, "Italiano"));
         AppLanguage selectedLanguage = LanguageSettings.Load(languagePath);
         LanguageChoice.SelectedItem = LanguageChoice.Items.Cast<LanguageChoiceItem>().Single(item => item.Value == selectedLanguage);
         var languageFeedback = Ui.Text("");
