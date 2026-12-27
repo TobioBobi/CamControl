@@ -32,14 +32,14 @@ camera protocol commands and existing camera settings formats are unchanged.
    the settings choices and `packaging/AppxManifest.xml`. Provide a translated
    privacy document, embed it in both app and SettingsCheck projects and update
    `AppInformation.PrivacyText` selection. Update the supported languages in
-   the existing Store listing drafts.
+   the existing Store listing drafts. Add a localized Store listing draft when
+   it is part of the task.
 4. Extend the resource completeness and UI culture checks to the new language.
    Build Debug and Release and run both test executables from the README.
 
 English privacy content is in `docs/privacy.en.md`; German is in
 `docs/privacy.md`, Spanish in `docs/privacy.es.md` and Italian in `docs/privacy.it.md`. All four are
-embedded as
-ordinary resources and shown according to the app UI language. Keep them in sync.
+embedded as ordinary resources and shown according to the app UI language. Keep them in sync.
 
 ## Verification
 

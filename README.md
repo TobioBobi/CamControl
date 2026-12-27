@@ -79,7 +79,7 @@ CamControl supports German, English, Spanish and Italian, including first-run se
 help, privacy information, demo labels and accessible control names. The default
 follows the Windows display language: German, Spanish and Italian regional variants use
 their respective translations; other languages use English.
-**Settings > Language / Sprache** offers the Windows setting, Deutsch, English
+**Settings > Language / Sprache** offers the Windows setting, Deutsch, English,
 Español and Italiano. Save the choice and close/reopen the app to apply it.
 The preference is stored in `%LOCALAPPDATA%/CamControl/language.json` separately
 from camera settings. Changing languages preserves custom preset names and does
