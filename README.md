@@ -69,7 +69,7 @@ Draft Store descriptions are available in [German](docs/store-listing.md),
 Settings > Info & Datenschutz shows the build version, publisher TobioBobi,
 project/support link and privacy information. The app embeds the same
 privacy text maintained in this repository in [German](docs/privacy.md),
-[English](docs/privacy.en.md), [Spanish](docs/privacy.es.md) [Italian](docs/privacy.it.md) and [Russian](docs/privacy.ru.md). The GitHub link
+[English](docs/privacy.en.md), [Spanish](docs/privacy.es.md), [Italian](docs/privacy.it.md) and [Russian](docs/privacy.ru.md). The GitHub link
 opens the browser only when clicked. A public privacy URL for the Store listing
 will be configured when preparing the Store submission.
 
@@ -86,7 +86,7 @@ from camera settings. Changing languages preserves custom preset names and does
 not change regional number/date formats or the camera protocol.
 
 Translations use `CamControl/Resources/Strings.resx` (complete English fallback)
-with `Strings.de.resx`, `Strings.es.resx` `Strings.it.resx` and `Strings.ru.resx`. Both C# and XAML use the shared `Texts` accessors. See
+with `Strings.de.resx`, `Strings.es.resx`, `Strings.it.resx` and `Strings.ru.resx`. Both C# and XAML use the shared `Texts` accessors. See
 [localization.md](docs/localization.md) for adding a language and validation.
 
 ## Development

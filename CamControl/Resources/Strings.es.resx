@@ -211,7 +211,7 @@ Preajuste de cámara {1}</value>
   <data name="Demo_Label" xml:space="preserve">
     <value>Demo</value>
   </data>
-  <data name="Demo_Preset" xml:space="preserve">
+  <data name="Preset_DefaultName" xml:space="preserve">
     <value>Preajuste {0}</value>
   </data>
   <data name="Demo_CustomPreset" xml:space="preserve">

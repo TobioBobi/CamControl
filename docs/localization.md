@@ -17,7 +17,10 @@ is preserved.
 The settings dialog saves a pending preference and keeps the current UI language
 until the next launch. It does not restart the application. Navigation uses enum
 IDs independently of translated titles. User preset names, keyboard shortcuts,
-camera protocol commands and existing camera settings formats are unchanged.
+camera protocol commands and existing camera settings formats are preserved.
+Generated preset names follow the UI language. New mapping saves store explicit
+names only, so untouched defaults can be translated on the next startup. All
+names already present in an existing configuration are retained.
 
 ## Adding or editing translations
 
@@ -39,7 +42,7 @@ camera protocol commands and existing camera settings formats are unchanged.
    Build Debug and Release and run both test executables from the README.
 
 English privacy content is in `docs/privacy.en.md`; German is in
-`docs/privacy.md`, Spanish in `docs/privacy.es.md` Italian in `docs/privacy.it.md` and Russian in `docs/privacy.ru.md`. All five are
+`docs/privacy.md`, Spanish in `docs/privacy.es.md`, Italian in `docs/privacy.it.md` and Russian in `docs/privacy.ru.md`. All five are
 embedded as ordinary resources and shown according to the app UI language. Keep them in sync.
 
 ## Verification
@@ -52,7 +55,7 @@ resource fallback and translated help/privacy.
 CameraUiCheck runs the actual windows in German, English, Spanish, Italian and Russian, checks language
 selection/save/reopen/write failure and restart guidance, and retains the
 camera lifecycle, command and layout checks. Rendered previews are written to
-`artifacts/ui-preview/de-DE`, `artifacts/ui-preview/en-US`, `artifacts/ui-preview/es-ES` `artifacts/ui-preview/it-IT` and `artifacts/ui-preview/ru-RU`. These checks use
+`artifacts/ui-preview/de-DE`, `artifacts/ui-preview/en-US`, `artifacts/ui-preview/es-ES`, `artifacts/ui-preview/it-IT` and `artifacts/ui-preview/ru-RU`. These checks use
 fake/demo transports and isolated preference files.
 
 The MSIX manifest declares German, English, Spanish, Italian and Russian, and the package checks

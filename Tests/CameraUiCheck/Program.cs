@@ -208,12 +208,12 @@ internal static partial class Program
         left.ReleaseMouseCapture(); await Layout(); Check(!session.Demo.State.Moving && !CameraInput.GetIsHeld(left), "Lost capture did not stop motion");
         var keySource = PresentationSource.FromVisual(window);
         window.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, keySource!, Environment.TickCount, Key.D3) { RoutedEvent = Keyboard.PreviewKeyDownEvent }); await Layout();
-        Check(session.Demo.State.Action == Texts.Format(Texts.Demo_Preset, 3) && window.Status.Text.Contains(Texts.Format(Texts.Main_Requested, session.Names[3])), "Preset keyboard route did not recall or report request");
+        Check(session.Demo.State.Action == Texts.Format(Texts.Preset_DefaultName, 3) && window.Status.Text.Contains(Texts.Format(Texts.Main_Requested, session.Names[3])), "Preset keyboard route did not recall or report request");
         Check(Descendants(window).OfType<Button>().Single(b => b.Name == "preset3").Tag as string == "Requested", "Requested preset highlight missing");
         Check(presetContents.All(pair => ReferenceEquals(pair.Key.Content, pair.Value)), "Motion or preset recall rebuilt preset content");
         var presetButton = controls.Single(b => b.Name == "preset6");
         presetButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); await Layout();
-        Check(session.Demo.State.Action == Texts.Format(Texts.Demo_Preset, 6) && presetButton.Tag as string == "Requested", "Preset click did not recall or highlight position");
+        Check(session.Demo.State.Action == Texts.Format(Texts.Preset_DefaultName, 6) && presetButton.Tag as string == "Requested", "Preset click did not recall or highlight position");
         Check(presetContents.All(pair => ReferenceEquals(pair.Key.Content, pair.Value)), "Preset click rebuilt preset content");
 
         var settings = new CameraSettingsDialog(session.Service.CameraIp, session); ShowOffscreen(settings); await Layout();
@@ -355,7 +355,7 @@ internal static partial class Program
         Check(AppInformation.PrivacyText.StartsWith(expected.Privacy), "Privacy text used the wrong language");
         Check(string.Equals(window.Language.IetfLanguageTag, uiCulture.IetfLanguageTag, StringComparison.OrdinalIgnoreCase), "WPF language did not follow UI culture");
         var editorPreview = new PresetEditorDialog(session, 1); ShowOffscreen(editorPreview); await Layout(); Screenshot(editorPreview, System.IO.Path.Combine(output, "preset-editor.png"));
-        var confirmation = new ConfirmationDialog(editorPreview, Texts.Format(Texts.Preset_Confirm, 1, "Preset 1"));
+        var confirmation = new ConfirmationDialog(editorPreview, Texts.Format(Texts.Preset_Confirm, 1, PresetSettings.DefaultName(1)));
         confirmation.ContentRendered += (_, _) =>
         {
             Screenshot(confirmation, System.IO.Path.Combine(output, "preset-confirmation.png"));
@@ -386,7 +386,7 @@ internal static partial class Program
         startupSession.SaveAutomatic(new() { StartPreset = 2, ExitPreset = 9 });
         var startupWindow = new MainWindow(startupSession); ShowOffscreen(startupWindow); await Layout();
         Check(startupSession.Demo.State.Action == Texts.Format(Texts.Demo_CustomPreset, 50), "Startup ignored custom preset mapping");
-        startupWindow.Close(); await Layout(); Check(startupSession.Demo.State.Action == Texts.Format(Texts.Demo_Preset, 9), "Exit preset not applied by window lifecycle");
+        startupWindow.Close(); await Layout(); Check(startupSession.Demo.State.Action == Texts.Format(Texts.Preset_DefaultName, 9), "Exit preset not applied by window lifecycle");
         var welcome = new StartupChoiceDialog();
         welcome.ContentRendered += (_, _) =>
         {

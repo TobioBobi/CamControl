@@ -269,6 +269,26 @@ try { AutomaticPositions.Save(new() { ExitPreset = 8 }, automaticPath); throw ne
 catch (ArgumentException) { checks++; }
 File.Delete(automaticPath);
 File.Delete(namesPath);
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ru-RU");
+Check(PresetSettings.Load(namesPath)[1] == "Пресет 1", "Fresh preset name did not use Russian");
+File.WriteAllText(namesPath, "{\"1\":\"Preset 1\",\"2\":\"Custom name\"}");
+var russianNames = PresetSettings.Load(namesPath);
+Check(russianNames[1] == "Preset 1" && russianNames[2] == "Custom name" && russianNames[3] == "Пресет 3",
+    "Russian changed stored names or failed to localize missing names");
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
+File.Delete(namesPath);
+var newNames = PresetSettings.Load(namesPath, out var storedNameButtons);
+newNames[1] = "Bühne";
+PresetSettings.SaveConfiguration(newNames, PresetSettings.DefaultNumbers(), namesPath, storedNameButtons);
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ru-RU");
+var switchedNames = PresetSettings.Load(namesPath, out storedNameButtons);
+Check(switchedNames[1] == "Bühne" && switchedNames[2] == "Пресет 2", "Saving one mapping froze untouched default names in the previous language");
+File.WriteAllText(namesPath, "broken");
+PresetSettings.SaveConfiguration(switchedNames, PresetSettings.DefaultNumbers(), namesPath, storedNameButtons);
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
+Check(PresetSettings.Load(namesPath)[2] == "Preset 2", "Saving an unchanged default name froze its language");
+Check(PresetSettings.Load(namesPath)[1] == "Bühne", "Saving a mapping after external file damage lost a stored name");
+File.Delete(namesPath);
 var names = PresetSettings.Load(namesPath);
 Check(names.Count == 7 && names[1] == "Preset 1", "Missing button settings lost defaults");
 Check(names.All(pair => pair.Value == $"Preset {pair.Key}") && !File.Exists(namesPath) && !File.Exists(automaticPath),

@@ -211,7 +211,7 @@
   <data name="Demo_Label" xml:space="preserve">
     <value>Демо</value>
   </data>
-  <data name="Demo_Preset" xml:space="preserve">
+  <data name="Preset_DefaultName" xml:space="preserve">
     <value>Пресет {0}</value>
   </data>
   <data name="Demo_CustomPreset" xml:space="preserve">
