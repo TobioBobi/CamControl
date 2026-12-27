@@ -13,9 +13,9 @@ public partial class App : Application
         // Keep existing Debug launches safe for local development.
         camDummy |= !demo;
 #endif
+        LanguageSettings.Initialize(camDummy ? CameraSession.CamDummyProfilePath(LanguageSettings.FilePath) : null);
+        Theme.Initialize(camDummy ? CameraSession.CamDummyProfilePath(AppearanceSettings.FilePath) : null);
         var camDummySession = camDummy ? CameraSession.ForCamDummy() : null;
-        LanguageSettings.Initialize(camDummySession?.ProfilePath(LanguageSettings.FilePath));
-        Theme.Initialize(camDummySession?.ProfilePath(AppearanceSettings.FilePath));
         if (camDummySession == null && !demo && !CameraSettings.TryLoad(null, out _))
         {
             var welcome = new StartupChoiceDialog();

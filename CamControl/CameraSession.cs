@@ -29,8 +29,11 @@ internal sealed class CameraSession : IDisposable
         if (demo) SwitchMode(true);
     }
 
-    public static CameraSession ForCamDummy() => new(CamControlService.ForCamDummy(),
-        Path.Combine(Path.GetDirectoryName(CameraSettings.FilePath)!, "CamDummy"));
+    private static string CamDummyProfileDirectory => Path.Combine(Path.GetDirectoryName(CameraSettings.FilePath)!, "CamDummy");
+
+    public static CameraSession ForCamDummy() => new(CamControlService.ForCamDummy(), CamDummyProfileDirectory);
+
+    public static string CamDummyProfilePath(string normalPath) => Path.Combine(CamDummyProfileDirectory, Path.GetFileName(normalPath));
 
     public string ProfilePath(string normalPath) => profileDirectory is null
         ? normalPath : Path.Combine(profileDirectory, Path.GetFileName(normalPath));
