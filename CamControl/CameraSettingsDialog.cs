@@ -127,6 +127,7 @@ internal sealed class CameraSettingsDialog : AppWindow
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.English, "English"));
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.Spanish, "Español"));
         LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.Italian, "Italiano"));
+        LanguageChoice.Items.Add(new LanguageChoiceItem(AppLanguage.Russian, "Русский"));
         AppLanguage selectedLanguage = LanguageSettings.Load(languagePath);
         LanguageChoice.SelectedItem = LanguageChoice.Items.Cast<LanguageChoiceItem>().Single(item => item.Value == selectedLanguage);
         var languageFeedback = Ui.Text("");
@@ -338,7 +339,7 @@ internal sealed class CameraSettingsDialog : AppWindow
             {
                 int? selected = combo.Items.Count == 0 ? saved : Selection(combo);
                 combo.Items.Clear(); combo.Items.Add(new PresetChoice(null, Texts.Automatic_None));
-                foreach (int n in CameraSession.Buttons) combo.Items.Add(new PresetChoice(n, PresetSettings.Caption(n, session?.Names[n] ?? $"Preset {n}")));
+                foreach (int n in CameraSession.Buttons) combo.Items.Add(new PresetChoice(n, PresetSettings.Caption(n, session?.Names[n] ?? PresetSettings.DefaultName(n))));
                 combo.SelectedItem = combo.Items.Cast<PresetChoice>().Single(c => c.Number == selected);
             }
         }

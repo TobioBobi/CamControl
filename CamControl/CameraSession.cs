@@ -8,6 +8,7 @@ internal sealed class CameraSession : IDisposable
     public static readonly int[] Buttons = [1, 2, 3, 4, 5, 6, 9];
     private readonly string? profileDirectory;
     private readonly Dictionary<int, string> names, demoNames = PresetSettings.Defaults();
+    private readonly HashSet<int> storedNameButtons;
     private readonly Dictionary<int, int> numbers, demoNumbers = PresetSettings.DefaultNumbers();
     private AutomaticPositions automatic, demoAutomatic = new();
     private HttpClient? demoClient;
@@ -37,7 +38,7 @@ internal sealed class CameraSession : IDisposable
     private CameraSession(CamControlService service, string? profileDirectory)
     {
         this.profileDirectory = profileDirectory;
-        names = PresetSettings.Load(ProfilePath(PresetSettings.FilePath));
+        names = PresetSettings.Load(ProfilePath(PresetSettings.FilePath), out storedNameButtons);
         numbers = PresetSettings.LoadNumbers(ProfilePath(PresetSettings.FilePath));
         automatic = AutomaticPositions.Load(ProfilePath(AutomaticPositions.FilePath));
         Service = service; Controller = new(Service);
@@ -81,7 +82,11 @@ internal sealed class CameraSession : IDisposable
             throw new ArgumentException(Texts.Preset_InvalidMapping);
         var updatedNames = new Dictionary<int, string>(Names) { [button] = name.Trim() };
         var updatedNumbers = new Dictionary<int, int>(Numbers) { [button] = number };
-        if (!IsDemo) PresetSettings.SaveConfiguration(updatedNames, updatedNumbers, ProfilePath(PresetSettings.FilePath));
+        if (!IsDemo)
+        {
+            PresetSettings.SaveConfiguration(updatedNames, updatedNumbers, ProfilePath(PresetSettings.FilePath), storedNameButtons);
+            if (updatedNames[button] != PresetSettings.DefaultName(button)) storedNameButtons.Add(button);
+        }
         (IsDemo ? demoNames : names)[button] = name.Trim();
         (IsDemo ? demoNumbers : numbers)[button] = number;
     }

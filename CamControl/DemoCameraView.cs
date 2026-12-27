@@ -47,7 +47,7 @@ internal sealed class DemoCameraView : FrameworkElement
         dc.DrawRectangle((Brush)FindResource("SurfaceBrush"), null, bounds);
         var pen = new Pen((Brush)FindResource("LineBrush"), .5);
         for (int i = 1; i < 10; i++) { dc.DrawLine(pen, new(bounds.X + bounds.Width * i / 10, bounds.Y), new(bounds.X + bounds.Width * i / 10, bounds.Bottom)); dc.DrawLine(pen, new(bounds.X, bounds.Y + bounds.Height * i / 10), new(bounds.Right, bounds.Y + bounds.Height * i / 10)); }
-        foreach (var (x, y, w, h, text) in new[] { (.16, .32, .13, .24, Texts.Demo_Speaker), (.34, .35, .12, .20, Texts.Demo_Reader), (.52, .16, .35, .15, Texts.Demo_Screen), (.50, .62, .30, .17, Texts.Demo_Table), (.70, .36, .12, .23, "Demo") })
+        foreach (var (x, y, w, h, text) in new[] { (.16, .32, .13, .24, Texts.Demo_Speaker), (.34, .35, .12, .20, Texts.Demo_Reader), (.52, .16, .35, .15, Texts.Demo_Screen), (.50, .62, .30, .17, Texts.Demo_Table), (.70, .36, .12, .23, Texts.Demo_Label) })
         {
             var rect = new Rect(bounds.X + x * bounds.Width, bounds.Y + y * bounds.Height, w * bounds.Width, h * bounds.Height);
             dc.DrawRectangle((Brush)FindResource("SelectionBrush"), pen, rect);

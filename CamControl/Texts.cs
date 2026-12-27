@@ -90,6 +90,8 @@ public static class Texts
     public static string Demo_Screen => Get(nameof(Demo_Screen));
     public static string Demo_Table => Get(nameof(Demo_Table));
     public static string Demo_Ready => Get(nameof(Demo_Ready));
+    public static string Demo_Label => Get(nameof(Demo_Label));
+    public static string Preset_DefaultName => Get(nameof(Preset_DefaultName));
     public static string Demo_CustomPreset => Get(nameof(Demo_CustomPreset));
     public static string Demo_PresetSaved => Get(nameof(Demo_PresetSaved));
     public static string Demo_MovementStopped => Get(nameof(Demo_MovementStopped));

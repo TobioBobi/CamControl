@@ -208,6 +208,12 @@ Preset telecamera {1}</value>
   <data name="Demo_Ready" xml:space="preserve">
     <value>Pronto</value>
   </data>
+  <data name="Demo_Label" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="Preset_DefaultName" xml:space="preserve">
+    <value>Preset {0}</value>
+  </data>
   <data name="Demo_CustomPreset" xml:space="preserve">
     <value>Preset personalizzato {0}</value>
   </data>
@@ -397,7 +403,7 @@ Modalità demo
 Prova l'app senza telecamera in «Modalità demo». A sinistra: palco e inquadratura; a destra: immagine simulata della telecamera, nessun video in diretta. Non vengono inviati comandi di rete. I nomi, le assegnazioni, le posizioni e le posizioni automatiche della demo valgono solo per questa sessione; le impostazioni della telecamera vengono conservate.
 
 Lingua
-In «Lingua / Language», scegli l'impostazione di Windows, Deutsch, English, Español o Italiano e salva. La lingua verrà applicata al prossimo avvio dell'app. Per le lingue di Windows non supportate viene usato l'inglese.
+In «Lingua / Language», scegli l'impostazione di Windows, Deutsch, English, Español, Italiano o Русский e salva. La lingua verrà applicata al prossimo avvio dell'app. Per le lingue di Windows non supportate viene usato l'inglese.
 
 Problemi di connessione
 Controlla l'indirizzo IP, la rete e l'alimentazione. Gli errori HTTP possono indicare un'interfaccia della telecamera incompatibile.
