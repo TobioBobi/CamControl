@@ -19,6 +19,7 @@ namespace CamControl
                 {
                     "de" => "CamControl.PrivacyPolicy",
                     "es" => "CamControl.PrivacyPolicy.es",
+                    "it" => "CamControl.PrivacyPolicy.it",
                     _ => "CamControl.PrivacyPolicy.en"
                 };
                 using var stream = typeof(AppInformation).Assembly.GetManifestResourceStream(resource)

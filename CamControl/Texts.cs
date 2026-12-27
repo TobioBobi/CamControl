@@ -3,7 +3,7 @@ using System.Resources;
 
 namespace CamControl;
 
-// Resource keys are shared by C# and XAML. Add matching entries in both .resx files.
+// Resource keys are shared by C# and XAML. Add matching entries in all .resx files.
 public static class Texts
 {
     internal static ResourceManager Manager { get; } = new("CamControl.Resources.Strings", typeof(Texts).Assembly);

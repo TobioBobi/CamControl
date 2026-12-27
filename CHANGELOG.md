@@ -10,6 +10,7 @@
   Zoom über einen Neustart hinweg.
 - `--camdummy` startet CamControl mit direkter Verbindung zu CamDummy und
   einer eigenen Konfiguration für Tastenzuordnungen und automatische Positionen.
+- Italienische Oberfläche einschließlich Einrichtung, Einstellungen, Hilfe und Datenschutz.
 
 Hinweise zur Vorbereitung: [Release 1.5.1](docs/release-1.5.1.md).
 

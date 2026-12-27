@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Modifica …</value>
+  </data>
+  <data name="Common_Unknown" xml:space="preserve">
+    <value>Sconosciuto</value>
+  </data>
+  <data name="Common_System" xml:space="preserve">
+    <value>Usa impostazione di Windows</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="Settings_Camera" xml:space="preserve">
+    <value>Telecamera</value>
+  </data>
+  <data name="Settings_Presets" xml:space="preserve">
+    <value>Tasti e preset</value>
+  </data>
+  <data name="Settings_Automatic" xml:space="preserve">
+    <value>Posizioni automatiche</value>
+  </data>
+  <data name="Settings_Demo" xml:space="preserve">
+    <value>Modalità demo</value>
+  </data>
+  <data name="Settings_Help" xml:space="preserve">
+    <value>Guida e requisiti</value>
+  </data>
+  <data name="Settings_About" xml:space="preserve">
+    <value>Info e privacy</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Lingua / Language</value>
+  </data>
+  <data name="Camera_Address" xml:space="preserve">
+    <value>Indirizzo IP</value>
+  </data>
+  <data name="Camera_Requirements" xml:space="preserve">
+    <value>IPv4 · HTTP sulla porta 80 · Telecamera e PC devono trovarsi su una rete raggiungibile.</value>
+  </data>
+  <data name="Camera_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare l'impostazione: {0}</value>
+  </data>
+  <data name="Camera_SetupFirst" xml:space="preserve">
+    <value>Configura prima una telecamera o avvia la demo.</value>
+  </data>
+  <data name="Camera_InvalidIp" xml:space="preserve">
+    <value>Indirizzo IPv4 non valido.</value>
+  </data>
+  <data name="Preset_Description" xml:space="preserve">
+    <value>Modifica nomi, numeri di preset e posizioni.</value>
+  </data>
+  <data name="Preset_Number" xml:space="preserve">
+    <value>Numero preset telecamera</value>
+  </data>
+  <data name="Preset_Name" xml:space="preserve">
+    <value>Nome del tasto</value>
+  </data>
+  <data name="Preset_NameHint" xml:space="preserve">
+    <value>Nome del tasto (1–32 caratteri)</value>
+  </data>
+  <data name="Preset_NumberHint" xml:space="preserve">
+    <value>0–89 o 100–254 · I numeri devono essere univoci per ciascun utente.</value>
+  </data>
+  <data name="Preset_EditTitle" xml:space="preserve">
+    <value>Modifica preset {0}</value>
+  </data>
+  <data name="Preset_SaveMapping" xml:space="preserve">
+    <value>Salva assegnazione</value>
+  </data>
+  <data name="Preset_Recall" xml:space="preserve">
+    <value>Richiama posizione</value>
+  </data>
+  <data name="Preset_Save" xml:space="preserve">
+    <value>Salva posizione</value>
+  </data>
+  <data name="Preset_SaveButton" xml:space="preserve">
+    <value>Salva posizione …</value>
+  </data>
+  <data name="Preset_Overwrite" xml:space="preserve">
+    <value>Sovrascrivi posizione</value>
+  </data>
+  <data name="Preset_OverwriteTitle" xml:space="preserve">
+    <value>Sovrascrivere la posizione?</value>
+  </data>
+  <data name="Preset_Confirm" xml:space="preserve">
+    <value>Sovrascrivere il preset {0} della telecamera per «{1}»?</value>
+  </data>
+  <data name="Preset_Invalid" xml:space="preserve">
+    <value>Inserisci un nome valido e un numero non utilizzato da 0–89 o 100–254.</value>
+  </data>
+  <data name="Preset_Saved" xml:space="preserve">
+    <value>Assegnazione salvata; posizione della telecamera invariata.</value>
+  </data>
+  <data name="Preset_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare l'assegnazione: {0}</value>
+  </data>
+  <data name="Preset_StoreSent" xml:space="preserve">
+    <value>Comando di salvataggio inviato. Verifica con «Richiama posizione».</value>
+  </data>
+  <data name="Preset_RecallSent" xml:space="preserve">
+    <value>Comando di posizionamento inviato.</value>
+  </data>
+  <data name="Preset_Row" xml:space="preserve">
+    <value>{0}
+Preset telecamera {1}</value>
+  </data>
+  <data name="Preset_AccessibleName" xml:space="preserve">
+    <value>{0}, tasto {1}</value>
+  </data>
+  <data name="Preset_InvalidMapping" xml:space="preserve">
+    <value>Nome o numero di preset non valido; ogni numero può essere assegnato a un solo tasto.</value>
+  </data>
+  <data name="Preset_InvalidNumbers" xml:space="preserve">
+    <value>I numeri di preset devono essere validi e univoci.</value>
+  </data>
+  <data name="Preset_InvalidName" xml:space="preserve">
+    <value>Inserisci un nome da 1 a 32 caratteri.</value>
+  </data>
+  <data name="Preset_InvalidNumber" xml:space="preserve">
+    <value>Numero di preset non valido.</value>
+  </data>
+  <data name="Preset_InvalidPosition" xml:space="preserve">
+    <value>Posizione non valida.</value>
+  </data>
+  <data name="Automatic_Description" xml:space="preserve">
+    <value>Puoi richiamare una posizione all'avvio e all'uscita. Senza una selezione, la telecamera non si muoverà automaticamente.</value>
+  </data>
+  <data name="Automatic_Start" xml:space="preserve">
+    <value>All'avvio</value>
+  </data>
+  <data name="Automatic_Exit" xml:space="preserve">
+    <value>All'uscita</value>
+  </data>
+  <data name="Automatic_Save" xml:space="preserve">
+    <value>Salva posizioni automatiche</value>
+  </data>
+  <data name="Automatic_None" xml:space="preserve">
+    <value>Nessuna posizione</value>
+  </data>
+  <data name="Automatic_Saved" xml:space="preserve">
+    <value>Posizioni automatiche salvate.</value>
+  </data>
+  <data name="Automatic_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare la selezione: {0}</value>
+  </data>
+  <data name="Demo_SwitchCamera" xml:space="preserve">
+    <value>Passa alla telecamera</value>
+  </data>
+  <data name="Demo_Start" xml:space="preserve">
+    <value>Avvia demo</value>
+  </data>
+  <data name="Demo_Active" xml:space="preserve">
+    <value>Demo attiva · Nessun comando di rete. Le modifiche valgono solo per questa sessione.</value>
+  </data>
+  <data name="Demo_Description" xml:space="preserve">
+    <value>Prova movimento, zoom e preset senza telecamera. Le impostazioni della telecamera vengono conservate.</value>
+  </data>
+  <data name="Demo_AccessibleName" xml:space="preserve">
+    <value>Palco e inquadratura simulati, nessun video in diretta</value>
+  </data>
+  <data name="Demo_Overview" xml:space="preserve">
+    <value>Palco e inquadratura</value>
+  </data>
+  <data name="Demo_Zoom" xml:space="preserve">
+    <value>Simulazione · Zoom {0:0.0}×</value>
+  </data>
+  <data name="Demo_Status" xml:space="preserve">
+    <value>{0} · nessun video in diretta</value>
+  </data>
+  <data name="Demo_Speaker" xml:space="preserve">
+    <value>Oratore</value>
+  </data>
+  <data name="Demo_Reader" xml:space="preserve">
+    <value>Lettore</value>
+  </data>
+  <data name="Demo_Screen" xml:space="preserve">
+    <value>Schermo</value>
+  </data>
+  <data name="Demo_Table" xml:space="preserve">
+    <value>Tavolo</value>
+  </data>
+  <data name="Demo_Ready" xml:space="preserve">
+    <value>Pronto</value>
+  </data>
+  <data name="Demo_CustomPreset" xml:space="preserve">
+    <value>Preset personalizzato {0}</value>
+  </data>
+  <data name="Demo_PresetSaved" xml:space="preserve">
+    <value>Preset {0} salvato</value>
+  </data>
+  <data name="Demo_MovementStopped" xml:space="preserve">
+    <value>Movimento arrestato</value>
+  </data>
+  <data name="Demo_ZoomStopped" xml:space="preserve">
+    <value>Zoom arrestato</value>
+  </data>
+  <data name="Demo_Focusing" xml:space="preserve">
+    <value>Messa a fuoco</value>
+  </data>
+  <data name="Demo_FocusStopped" xml:space="preserve">
+    <value>Messa a fuoco arrestata</value>
+  </data>
+  <data name="About_Support" xml:space="preserve">
+    <value>Progetto e assistenza su GitHub ↗</value>
+  </data>
+  <data name="About_BrowserFailed" xml:space="preserve">
+    <value>Impossibile aprire il browser: {0}</value>
+  </data>
+  <data name="About_Details" xml:space="preserve">
+    <value>CamControl · Versione {0}
+{1}
+Editore: {2}</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Controllo di telecamere PTZ tramite HTTP-CGI</value>
+  </data>
+  <data name="About_PrivacyMissing" xml:space="preserve">
+    <value>Il testo sulla privacy non è presente nel pacchetto dell'app.</value>
+  </data>
+  <data name="Appearance_Dark" xml:space="preserve">
+    <value>Scuro</value>
+  </data>
+  <data name="Appearance_Light" xml:space="preserve">
+    <value>Chiaro</value>
+  </data>
+  <data name="Appearance_Save" xml:space="preserve">
+    <value>Applica aspetto</value>
+  </data>
+  <data name="Appearance_Saved" xml:space="preserve">
+    <value>Aspetto salvato.</value>
+  </data>
+  <data name="Appearance_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare l'aspetto: {0}</value>
+  </data>
+  <data name="Appearance_Scheme" xml:space="preserve">
+    <value>Combinazione di colori</value>
+  </data>
+  <data name="Appearance_Description" xml:space="preserve">
+    <value>Si applica a tutte le finestre e viene mantenuta dopo il riavvio. I temi a contrasto di Windows hanno la priorità.</value>
+  </data>
+  <data name="Language_Save" xml:space="preserve">
+    <value>Salva lingua</value>
+  </data>
+  <data name="Language_Description" xml:space="preserve">
+    <value>La lingua verrà applicata al prossimo avvio dell'app.</value>
+  </data>
+  <data name="Language_Saved" xml:space="preserve">
+    <value>Lingua salvata. Chiudi e riapri l'app.</value>
+  </data>
+  <data name="Language_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare la lingua: {0}</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Benvenuto in CamControl</value>
+  </data>
+  <data name="Welcome_Demo" xml:space="preserve">
+    <value>Prova senza telecamera</value>
+  </data>
+  <data name="Welcome_Setup" xml:space="preserve">
+    <value>Configura telecamera</value>
+  </data>
+  <data name="Welcome_Description" xml:space="preserve">
+    <value>Configura una telecamera PTZ HTTP-CGI o prova l'app senza telecamera.</value>
+  </data>
+  <data name="Movement_Left" xml:space="preserve">
+    <value>Sposta a sinistra</value>
+  </data>
+  <data name="Movement_Right" xml:space="preserve">
+    <value>Sposta a destra</value>
+  </data>
+  <data name="Movement_Up" xml:space="preserve">
+    <value>Sposta in alto</value>
+  </data>
+  <data name="Movement_Down" xml:space="preserve">
+    <value>Sposta in basso</value>
+  </data>
+  <data name="Movement_Title" xml:space="preserve">
+    <value>Movimento</value>
+  </data>
+  <data name="Movement_HoldHint" xml:space="preserve">
+    <value>Tieni premuto per muovere
+Rilascia per arrestare</value>
+  </data>
+  <data name="Zoom_InButton" xml:space="preserve">
+    <value>+
+Avvicina</value>
+  </data>
+  <data name="Zoom_OutButton" xml:space="preserve">
+    <value>−
+Allontana</value>
+  </data>
+  <data name="Zoom_In" xml:space="preserve">
+    <value>Aumenta zoom</value>
+  </data>
+  <data name="Zoom_Out" xml:space="preserve">
+    <value>Riduci zoom</value>
+  </data>
+  <data name="Zoom_Title" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Main_Settings" xml:space="preserve">
+    <value>⚙ Impostazioni</value>
+  </data>
+  <data name="Main_Positions" xml:space="preserve">
+    <value>Posizioni</value>
+  </data>
+  <data name="Main_CameraMode" xml:space="preserve">
+    <value>Modalità telecamera</value>
+  </data>
+  <data name="Main_CameraStatus" xml:space="preserve">
+    <value>Modalità telecamera · Frecce / Num + −</value>
+  </data>
+  <data name="Main_DemoStatus" xml:space="preserve">
+    <value>Demo · Nessuna telecamera connessa</value>
+  </data>
+  <data name="Main_Requested" xml:space="preserve">
+    <value>Ultima richiesta: {0}</value>
+  </data>
+  <data name="Error_Timeout" xml:space="preserve">
+    <value>Tempo di risposta della telecamera scaduto. Controlla l'indirizzo IP e la rete.</value>
+  </data>
+  <data name="Error_Http" xml:space="preserve">
+    <value>Comando rifiutato (HTTP {0}). Controlla l'indirizzo IP e la configurazione della telecamera.</value>
+  </data>
+  <data name="Error_Connection" xml:space="preserve">
+    <value>Impossibile connettersi alla telecamera. Controlla l'indirizzo IP, la rete e l'alimentazione.</value>
+  </data>
+  <data name="Error_CloseStop" xml:space="preserve">
+    <value>Arresto alla chiusura non confermato</value>
+  </data>
+  <data name="Error_Move" xml:space="preserve">
+    <value>Sposta telecamera</value>
+  </data>
+  <data name="Error_Zoom" xml:space="preserve">
+    <value>Zoom telecamera</value>
+  </data>
+  <data name="Error_MovementStop" xml:space="preserve">
+    <value>Arresto del movimento non confermato</value>
+  </data>
+  <data name="Error_ZoomStop" xml:space="preserve">
+    <value>Arresto dello zoom non confermato</value>
+  </data>
+  <data name="Error_AllStops" xml:space="preserve">
+    <value>Arresto della telecamera non completamente confermato</value>
+  </data>
+  <data name="Error_ExitPosition" xml:space="preserve">
+    <value>Posizione all'uscita</value>
+  </data>
+  <data name="Help_Text" xml:space="preserve">
+    <value>Requisiti
+PC Windows e telecamera PTZ con interfaccia HTTP-CGI compatibile su una rete raggiungibile. Il pacchetto MSIX include .NET; le altre build richiedono .NET 10 Desktop Runtime.
+
+Sono determinanti i comandi supportati, indipendentemente dal produttore o dal modello: movimento, zoom, arresti e preset tramite /cgi-bin/ptzctrl.cgi?ptzcmd&amp;… . Sono richiesti IPv4 e HTTP sulla porta 80 senza autenticazione. Non tutte le interfacce HTTP-CGI utilizzano questi comandi.
+
+Configurazione della telecamera
+In «Telecamera», cerca e seleziona una telecamera con ONVIF attivato oppure inserisci manualmente il suo indirizzo IPv4. Seleziona «Salva» per applicare la modifica.
+
+Movimento e preset
+Tieni premuti i tasti freccia e zoom; rilasciali per arrestare il movimento. Tastiera: frecce, più/meno del tastierino numerico e 1–6 o 9 per i preset.
+
+Ogni tasto richiama il numero di preset della telecamera che gli è assegnato. Le scorciatoie da tastiera restano associate ai tasti. L'app non crea automaticamente le posizioni della telecamera. Imposta la posizione desiderata prima di richiamarla per la prima volta.
+
+In «Tasti e preset», scegli i nomi e i numeri di preset della telecamera, poi seleziona «Salva assegnazione». Numeri: 0–89 o 100–254, se supportati dalla telecamera. Più utenti dovrebbero concordare gli intervalli di numeri da utilizzare. I numeri duplicati all'interno di un account Windows sono bloccati.
+
+Orienta la telecamera e seleziona «Salva posizione». Dopo la conferma, il preset assegnato della telecamera viene sovrascritto. Verifica con «Richiama posizione». I nomi e le assegnazioni vengono salvati localmente per ciascun account Windows; le posizioni vengono salvate dalla telecamera.
+
+Posizioni automatiche
+In «Impostazioni &gt; Posizioni automatiche», scegli una posizione all'avvio o all'uscita e seleziona «Salva posizioni automatiche». Senza una selezione, la telecamera non si muoverà automaticamente. All'uscita, la posizione viene richiamata solo dopo la conferma dell'arresto. Una risposta HTTP non conferma che la telecamera abbia raggiunto la posizione desiderata.
+
+Modalità demo
+Prova l'app senza telecamera in «Modalità demo». A sinistra: palco e inquadratura; a destra: immagine simulata della telecamera, nessun video in diretta. Non vengono inviati comandi di rete. I nomi, le assegnazioni, le posizioni e le posizioni automatiche della demo valgono solo per questa sessione; le impostazioni della telecamera vengono conservate.
+
+Lingua
+In «Lingua / Language», scegli l'impostazione di Windows, Deutsch, English, Español o Italiano e salva. La lingua verrà applicata al prossimo avvio dell'app. Per le lingue di Windows non supportate viene usato l'inglese.
+
+Problemi di connessione
+Controlla l'indirizzo IP, la rete e l'alimentazione. Gli errori HTTP possono indicare un'interfaccia della telecamera incompatibile.
+
+Quando si cambia finestra o si aprono le impostazioni, l'app tenta di arrestare la telecamera. Se l'arresto non è confermato, la telecamera potrebbe continuare a muoversi: verifica la telecamera e usa i suoi comandi, se necessario.</value>
+  </data>
+  <data name="Main_RestoreFull" xml:space="preserve">
+    <value>Ripristina vista completa</value>
+  </data>
+  <data name="Camera_Discovery_Find" xml:space="preserve">
+    <value>Cerca una telecamera in rete</value>
+  </data>
+  <data name="Camera_Discovery_FindAgain" xml:space="preserve">
+    <value>Cerca di nuovo</value>
+  </data>
+  <data name="Camera_Discovery_Searching" xml:space="preserve">
+    <value>Ricerca telecamere…</value>
+  </data>
+  <data name="Camera_Discovery_NoResults" xml:space="preserve">
+    <value>Nessuna telecamera trovata. Verifica che la telecamera sia sulla rete locale e che ONVIF sia attivato.</value>
+  </data>
+  <data name="Camera_Discovery_Manual" xml:space="preserve">
+    <value>Inserisci indirizzo IP</value>
+  </data>
+  <data name="Camera_Discovery_Automatic" xml:space="preserve">
+    <value>Automatica</value>
+  </data>
+  <data name="Camera_Setup_Title" xml:space="preserve">
+    <value>Configura telecamera</value>
+  </data>
+  <data name="Camera_Setup_Manual" xml:space="preserve">
+    <value>Manuale</value>
+  </data>
+  <data name="Camera_Setup_Configured" xml:space="preserve">
+    <value>Telecamera configurata</value>
+  </data>
+  <data name="Camera_Setup_Mode" xml:space="preserve">
+    <value>Metodo di configurazione</value>
+  </data>
+  <data name="Camera_Setup_FixedIp" xml:space="preserve">
+    <value>Manuale (indirizzo IP fisso)</value>
+  </data>
+  <data name="Camera_Setup_Change" xml:space="preserve">
+    <value>Cambia telecamera</value>
+  </data>
+  <data name="Camera_Unreachable" xml:space="preserve">
+    <value>Telecamera non raggiungibile</value>
+  </data>
+  <data name="Camera_Discovery_Resolving" xml:space="preserve">
+    <value>Ricerca della telecamera selezionata…</value>
+  </data>
+  <data name="Camera_Discovery_Results" xml:space="preserve">
+    <value>Telecamere rilevate</value>
+  </data>
+</root>

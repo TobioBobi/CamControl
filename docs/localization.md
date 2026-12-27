@@ -1,7 +1,7 @@
 # Localization
 
 CamControl uses .NET ResourceManager with a complete English base resource and
-German/Spanish satellite resources. `NeutralLanguage` is `en`. There are no additional
+German, Spanish and Italian satellite resources. `NeutralLanguage` is `en`. There are no additional
 localization packages or online translation services.
 
 `LanguageSettings.Initialize()` runs before any application window is created.
@@ -9,7 +9,8 @@ It loads `language.json`, resolves Windows UI culture or the explicit preference
 then sets the current and default thread UI cultures. Missing, unreadable,
 malformed and unsupported preferences use the Windows setting. Unsupported
 Windows languages fall back to English. Spanish regions such as Spain, Mexico
-and Argentina share the `es` translation. Regional formatting (`CurrentCulture`)
+and Argentina share the `es` translation. Italian regional variants such as
+Italy and Switzerland share the `it` translation. Regional formatting (`CurrentCulture`)
 is preserved.
 
 The settings dialog saves a pending preference and keeps the current UI language
@@ -30,12 +31,14 @@ camera protocol commands and existing camera settings formats are unchanged.
 3. To offer another language, extend `AppLanguage`, `LanguageSettings.Resolve`,
    the settings choices and `packaging/AppxManifest.xml`. Provide a translated
    privacy document, embed it in both app and SettingsCheck projects and update
-   `AppInformation.PrivacyText` selection. Add a Store listing draft as well.
+   `AppInformation.PrivacyText` selection. Update the supported languages in
+   the existing Store listing drafts.
 4. Extend the resource completeness and UI culture checks to the new language.
    Build Debug and Release and run both test executables from the README.
 
 English privacy content is in `docs/privacy.en.md`; German is in
-`docs/privacy.md` and Spanish in `docs/privacy.es.md`. All three are embedded as
+`docs/privacy.md`, Spanish in `docs/privacy.es.md` and Italian in `docs/privacy.it.md`. All four are
+embedded as
 ordinary resources and shown according to the app UI language. Keep them in sync.
 
 ## Verification
@@ -45,13 +48,13 @@ explicit overrides, startup/thread culture initialization, preserved regional
 formatting, exact resource key parity, usable format strings, regional/English
 resource fallback and translated help/privacy.
 
-CameraUiCheck runs the actual windows in German, English and Spanish, checks language
+CameraUiCheck runs the actual windows in German, English, Spanish and Italian, checks language
 selection/save/reopen/write failure and restart guidance, and retains the
 camera lifecycle, command and layout checks. Rendered previews are written to
-`artifacts/ui-preview/de-DE`, `artifacts/ui-preview/en-US` and `artifacts/ui-preview/es-ES`. These checks use
+`artifacts/ui-preview/de-DE`, `artifacts/ui-preview/en-US`, `artifacts/ui-preview/es-ES` and `artifacts/ui-preview/it-IT`. These checks use
 fake/demo transports and isolated preference files.
 
-The MSIX manifest declares German, English and Spanish, and the package checks
-require both the `de` and `es` satellite assemblies. Store listing files are drafts;
+The MSIX manifest declares German, English, Spanish and Italian, and the package checks
+require the `de`, `es` and `it` satellite assemblies. Store listing files are drafts;
 they must be entered in Partner Center when preparing a release. The existing
 release workflow updates German release notes only.

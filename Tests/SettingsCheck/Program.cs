@@ -33,9 +33,12 @@ Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo("d
 Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo("en-GB")).Name == "en", "English region did not resolve to English");
 foreach (string region in new[] { "es-ES", "es-MX", "es-AR" })
     Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo(region)).Name == "es", "Spanish region did not resolve to Spanish: " + region);
+foreach (string region in new[] { "it-IT", "it-CH" })
+    Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo(region)).Name == "it", "Italian region did not resolve to Italian: " + region);
 Check(LanguageSettings.Resolve(AppLanguage.System, CultureInfo.GetCultureInfo("fr-FR")).Name == "en", "Unsupported system language did not fall back to English");
 Check(LanguageSettings.Resolve(AppLanguage.German, CultureInfo.GetCultureInfo("en-US")).Name == "de" && LanguageSettings.Resolve(AppLanguage.English, CultureInfo.GetCultureInfo("de-DE")).Name == "en", "Explicit language did not override Windows");
 Check(LanguageSettings.Resolve(AppLanguage.Spanish, CultureInfo.GetCultureInfo("de-DE")).Name == "es", "Explicit Spanish did not override Windows");
+Check(LanguageSettings.Resolve(AppLanguage.Italian, CultureInfo.GetCultureInfo("de-DE")).Name == "it", "Explicit Italian did not override Windows");
 var regionalCulture = CultureInfo.CurrentCulture;
 var oldDefaultUi = CultureInfo.DefaultThreadCurrentUICulture;
 LanguageSettings.Save(AppLanguage.English, languagePath);
@@ -44,7 +47,7 @@ Check(Texts.Common_Cancel == "Cancel" && (await Task.Run(() => Texts.Settings_Ti
 Check(CultureInfo.CurrentCulture.Equals(regionalCulture), "UI language changed regional formats");
 var english = Texts.Manager.GetResourceSet(CultureInfo.InvariantCulture, true, false)!;
 var englishKeys = english.Cast<System.Collections.DictionaryEntry>().Select(e => (string)e.Key).ToHashSet();
-foreach (string language in new[] { "de", "es" })
+foreach (string language in new[] { "de", "es", "it" })
 {
     var localized = Texts.Manager.GetResourceSet(CultureInfo.GetCultureInfo(language), true, false)!;
     Check(localized != null, "Satellite resources missing: " + language);
@@ -72,6 +75,13 @@ Check(CultureInfo.CurrentCulture.Equals(regionalCulture), "Spanish UI changed re
 Check(AppInformation.PrivacyText.StartsWith("Privacidad de CamControl") && CameraHelp.Text.Contains("Requisitos") && CameraHelp.Text.Contains("0–89"), "Spanish help/privacy missing");
 foreach (string region in new[] { "es-ES", "es-MX", "es-AR" })
     Check(Texts.Manager.GetString("Common_Cancel", CultureInfo.GetCultureInfo(region)) == "Cancelar", "Spanish regional resource fallback failed: " + region);
+LanguageSettings.Save(AppLanguage.Italian, languagePath);
+LanguageSettings.Initialize(languagePath);
+Check(Texts.Common_Cancel == "Annulla" && (await Task.Run(() => Texts.Settings_Title)) == "Impostazioni", "Saved Italian did not apply on startup and background tasks");
+Check(CultureInfo.CurrentCulture.Equals(regionalCulture), "Italian UI changed regional formats");
+Check(AppInformation.PrivacyText.StartsWith("Privacy di CamControl") && CameraHelp.Text.Contains("Requisiti") && CameraHelp.Text.Contains("0–89"), "Italian help/privacy missing");
+foreach (string region in new[] { "it-IT", "it-CH" })
+    Check(Texts.Manager.GetString("Common_Cancel", CultureInfo.GetCultureInfo(region)) == "Annulla", "Italian regional resource fallback failed: " + region);
 CultureInfo.DefaultThreadCurrentUICulture = oldDefaultUi;
 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
 Check(AppInformation.PrivacyText.StartsWith("Datenschutz für CamControl") && CameraHelp.Text.Contains("Voraussetzungen"), "German help/privacy missing");
