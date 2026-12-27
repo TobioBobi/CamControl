@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace CamControl;
 
-internal enum AppLanguage { System, German, English, Spanish, Italian }
+internal enum AppLanguage { System, German, English, Spanish, Italian, Russian }
 
 internal static class LanguageSettings
 {
@@ -37,7 +37,8 @@ internal static class LanguageSettings
             AppLanguage.English => "en",
             AppLanguage.Spanish => "es",
             AppLanguage.Italian => "it",
-            _ => systemCulture.TwoLetterISOLanguageName switch { "de" => "de", "es" => "es", "it" => "it", _ => "en" }
+            AppLanguage.Russian => "ru",
+            _ => systemCulture.TwoLetterISOLanguageName switch { "de" => "de", "es" => "es", "it" => "it", "ru" => "ru", _ => "en" }
         });
 
     internal static void Initialize(string? path = null)

@@ -19,6 +19,7 @@
     <EmbeddedResource Include="../docs/privacy.en.md" LogicalName="CamControl.PrivacyPolicy.en" WithCulture="false" />
     <EmbeddedResource Include="../docs/privacy.es.md" LogicalName="CamControl.PrivacyPolicy.es" WithCulture="false" />
     <EmbeddedResource Include="../docs/privacy.it.md" LogicalName="CamControl.PrivacyPolicy.it" WithCulture="false" />
+    <EmbeddedResource Include="../docs/privacy.ru.md" LogicalName="CamControl.PrivacyPolicy.ru" WithCulture="false" />
   </ItemGroup>
 
 </Project>

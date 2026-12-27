@@ -10,7 +10,7 @@ Blickrichtungen und Zoomstufen bleiben in CamDummy über Neustarts hinweg
 abrufbar. Die Preset-Tastenzuordnungen sowie Start- und Endpresets von CamControl
 werden für CamDummy separat gespeichert.
 
-CamControl ist zusätzlich auf Italienisch verfügbar. Die Sprachauswahl folgt
+CamControl ist zusätzlich auf Italienisch und Russisch verfügbar. Die Sprachauswahl folgt
 der Windows-Anzeigesprache oder der gespeicherten Einstellung.
 
 ## Text für „Neu in dieser Version“
@@ -19,4 +19,4 @@ CamControl lässt sich für lokale Tests mit der virtuellen PTZ-Kamera CamDummy
 verbinden. Tastenzuordnungen und automatische Positionen werden separat
 gespeichert.
 
-Neu ist außerdem die italienische App-Sprache.
+Neu ist außerdem die italienische und russische App-Sprache.

@@ -77,7 +77,7 @@ public partial class MainWindow : AppWindow
         }
         ManualControls.IsEnabled = Session.Controller.ControlsEnabled && !settingsOpen;
         SettingsButton.IsEnabled = !closing && !settingsOpen;
-        string? mode = Session.IsCamDummy ? "CamDummy" : Session.IsDemo ? "Demo" : null;
+        string? mode = Session.IsCamDummy ? "CamDummy" : Session.IsDemo ? Texts.Demo_Label : null;
         ModeLabel.Text = mode == null ? "CamControl" : $"CamControl · {mode}";
         Title = mode == null ? "CamControl" : $"CamControl – {mode}";
         string requested = lastRequested is { } n ? Texts.Format(Texts.Main_Requested, Session.Names[n]) : "";

@@ -24,6 +24,6 @@ replays failed commands.
 
 Localization checks cover language persistence and invalid settings, Windows
 language variants and English fallback, explicit overrides, startup/background
-thread UI culture, preserved regional formats, exact German/English/Spanish/Italian resource
+thread UI culture, preserved regional formats, exact German/English/Spanish/Italian/Russian resource
 key parity and valid format placeholders, and localized help/privacy documents.
-Spanish detection and resource fallback cover Spain, Mexico and Argentina. Italian detection and resource fallback cover Italy and Switzerland.
+Spanish detection and resource fallback cover Spain, Mexico and Argentina. Italian detection and resource fallback cover Italy and Switzerland. Russian detection and fallback cover Russia, Kazakhstan and Belarus.
